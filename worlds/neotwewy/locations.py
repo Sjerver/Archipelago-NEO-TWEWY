@@ -4,12 +4,13 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Location, LocationProgressType
 from . import items
-from .location_data import LOCATION_DATA, LOCATION_INCLUSION, NEOTwewyLocationType
+from .location_data import LOCATION_DATA, LOCATION_INCLUSION, NEOTwewyLocationType, EVENTS
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
 
 LOCATION_NAME_TO_ID = {location_name: location_data.id for location_name, location_data in LOCATION_DATA.items()}
+
 
 class NEOTwewyLocation(Location):
     game = "NEO: The World Ends with You"
@@ -51,7 +52,8 @@ def create_regular_locations(world: NEOTwewyWorld) -> None:
         if lock and not LOCATION_INCLUSION[location_data.location_type](world):
             items.create_item_in_locked_location(world, location_data.og_item, location)
 
+
 def create_events(world: NEOTwewyWorld) -> None:
-    # Victory Condition
-    w1d5 = world.get_region("W1D5")
-    w1d5.add_event("Reached Day 5", "Victory", location_type=NEOTwewyLocation, item_type=items.NEOTwewyItem)
+    for region, location, item in EVENTS:
+        world_region = world.get_region(region)
+        world_region.add_event(location, item, location_type=NEOTwewyLocation, item_type=items.NEOTwewyItem)

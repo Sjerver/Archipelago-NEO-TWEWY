@@ -1,25 +1,30 @@
 from __future__ import annotations
 
-from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from Options import Toggle
-from rule_builder.rules import Has, HasAny, HasGroup, Rule
-from .item_data import JOLI_BECOT_THREADS, NEOTwewyItemGroup
+from rule_builder.rules import HasAll, Rule, Or
 
 if TYPE_CHECKING:
-    from .world import NEOTwewyWorld
-
-REGION_RULES: list[tuple[str, str, Rule, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
-    ("W1D1", "W1D2", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 1), lambda world: True),
-    ("W1D2", "W1D2'", Has("Midaregami"), lambda world: world.options.noise_drops),
-    ("W1D2'", "W1D3", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 2), lambda world: True),
-    ("W1D3", "W1D3'", HasAny(*JOLI_BECOT_THREADS), lambda world: world.options.shops),
-    ("W1D3'", "W1D4", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 3), lambda world: True),
-    ("W1D4", "W1D5", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 4), lambda world: True),
-]
+    pass
 
 SKILL_EVENT_RULES: list[tuple[str, Rule]] = [
     # ("Hard Unlocked", HasFP(5) & Has("SNS Node: Sho Minamimoto")),
     # ("Easy Unlocked", HasFP(1) & Has("SNS Node: Tosai 'Fret' Furesawa")),
 ]
+
+# ---Generated Rules Start
+
+
+IMPRINT_RULES: dict[str, Rule] = {
+    "Imprint Ryoji Good": Or(HasAll("[Peace of mind]", "[Protect]"), HasAll("[Best friend]", "[Meet]")),
+    "Imprint Ryoji Bad": Or(HasAll("[Soul]", "[Cry]"), HasAll("[Rival]", "[Meet]")),
+    "Shut Guy Up": Or(HasAll("[TOWER RECORDS]", "[Buy]"), HasAll("[Internet]", "[Buy]")),
+    "13:00 Staff": Or(HasAll("[Important]", "[Attitude]"), HasAll("[Important]", "[Time]"),
+                      HasAll("[Appropriate]", "[Time]"), HasAll("[Bad]", "[Time]")),
+    "Imprint Buddy Rapids": Or(HasAll("[Shibuya River]", "[Go up]"), HasAll("[TOWER RECORDS]", "[Tell fortune]")),
+    "Fangirl in Crisis": Or(HasAll("[Favorite]", "[Cherish]"), HasAll("[Favorite]", "[Abandon]"),
+                            HasAll("[World]", "[Cherish]"), HasAll("[World]", "[Abandon]"),
+                            HasAll("[New characters]", "[Cherish]"), HasAll("[New characters]", "[Abandon]")),
+}
+
+# --- Generated Rules End

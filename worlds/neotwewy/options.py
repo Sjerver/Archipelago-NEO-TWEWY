@@ -134,6 +134,13 @@ class Skills(Toggle):
     display_name = "Randomize Social Network Skills"
 
 
+class ImprintKeywords(Toggle):
+    """
+    Adds keywords needed for imprinting as items and their unlocks as locations.
+    """
+
+    display_name = "Randomize imprinting keywords"
+
 class FPCost(Choice):
     """
     Per design of this AP world, purchasing a skill in the social network no longer reduces FP, and FP is only required
@@ -208,17 +215,18 @@ class NEOTwewyOptions(PerGameCommonOptions):
     shop_hints: ShopHint
     skill_hints: SkillHint
     secret_report_hints: SecretReportHints
+    imprint_keywords: ImprintKeywords
 
 
 option_groups = [
     OptionGroup(
-        "General Gameplay Options", [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, SNS]
+        "General Gameplay Options", [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords]
     ),
     OptionGroup(
         "Noise Options", [NoiseDrops, MinimumDropRateForLogic, DeprioritizeNonChainable, PreventOutOfLogicDrops]
     ),
     OptionGroup(
-        "Skill Options", [Skills, FPCost]
+        "Social Network / Skill Options", [SNS, Skills, FPCost]
     ),
     OptionGroup(
         "Hint Options", [ShopHint, SkillHint, SecretReportHints]

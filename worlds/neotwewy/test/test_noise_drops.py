@@ -3,7 +3,7 @@ from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
 
 # Current known lowest drop rate: Swing Shark HARD Drop of 0.08
-LOWEST_DROP_RATE_LOC: str = "[Noise] Swing Shark HARD Drop"
+LOWEST_DROP_RATE_LOC: str = "[Noise] Break Stinger HARD Drop"
 
 class Test0Drops(NEOTwewyTestBase):
     options = {
@@ -32,11 +32,12 @@ class Test0Drops(NEOTwewyTestBase):
         self.collect_by_name("Secret Report No. 1")
         self.collect_by_name("Secret Report No. 2")
         self.collect_by_name("Secret Report No. 3")
+        self.collect_by_name("Secret Report No. 4")
 
-        with self.subTest("Test reaching W1D2' without Midaregami"):
-            self.assertFalse(self.can_reach_region("W1D2'"))
+        with self.subTest("Test reaching W1D2-Dogenzaka without Midaregami"):
+            self.assertFalse(self.can_reach_region("W1D2-Dogenzaka"))
             self.collect_by_name("Midaregami")
-            self.assertTrue(self.can_reach_region("W1D2'"))
+            self.assertTrue(self.can_reach_region("W1D2-Dogenzaka"))
 
         self.collect_by_name("Dazzling Denim Cap")
 
@@ -69,6 +70,7 @@ class Test1000Drops(NEOTwewyTestBase):
         self.collect_by_name("Secret Report No. 1")
         self.collect_by_name("Secret Report No. 2")
         self.collect_by_name("Secret Report No. 3")
+        self.collect_by_name("Secret Report No. 4")
         self.collect_by_name("Midaregami")
         self.collect_by_name("Dazzling Denim Cap")
 
@@ -109,6 +111,7 @@ class Test1000DropsWithoutSkills(NEOTwewyTestBase):
         self.collect_by_name("Secret Report No. 1")
         self.collect_by_name("Secret Report No. 2")
         self.collect_by_name("Secret Report No. 3")
+        self.collect_by_name("Secret Report No. 4")
         self.collect_by_name("Midaregami")
 
         self.assertFalse(self.can_reach_location(LOWEST_DROP_RATE_LOC))

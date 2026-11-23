@@ -15,15 +15,15 @@ class TestDefault(NEOTwewyTestBase):
                         self.fail(f"Shop location {location_name} not in world")
 
     def reach_w1_d3_2(self):
-        with self.subTest("Test reaching W1D3' requiring Joli Becot Thread"):
-            w1d3_2 = self.world.get_region("W1D3'")
+        with self.subTest("Test reaching W1D3-Center requiring Joli Becot Thread"):
+            w1d3_2 = self.world.get_region("W1D3-Center")
             self.assertFalse(w1d3_2.can_reach(self.multiworld.state))
             self.collect_by_name("Secret Report No. 1")
             self.collect_by_name("Secret Report No. 2")
             self.assertFalse(w1d3_2.can_reach(self.multiworld.state))
             # Pin with correct brand should not work
             self.collect_by_name("Angelic Kick")
-            self.assertFalse(self.can_reach_region("W1D3'"))
+            self.assertFalse(self.can_reach_region("W1D3-Center"))
             # Thread with correct brand should work
             self.collect_by_name("Shredded Jeans")
             self.assertTrue(w1d3_2.can_reach(self.multiworld.state))
@@ -33,7 +33,7 @@ class TestDefault(NEOTwewyTestBase):
             vip_location_name = "[Shop] W1D4 - garagara Poncho (VIP 2)"
             vip_location = self.world.get_location(vip_location_name)
 
-            w1d4 = self.world.get_region("W1D4")
+            w1d4 = self.world.get_region("W1D4-TOWER")
             self.assertFalse(w1d4.can_reach(self.multiworld.state))
             self.collect_by_name("Secret Report No. 1")
             self.collect_by_name("Secret Report No. 2")

@@ -3,15 +3,15 @@ from __future__ import annotations
 import random
 from typing import TYPE_CHECKING
 
-from BaseClasses import Location
-from rule_builder.rules import False_, Has, HasGroup, True_
+from BaseClasses import Location, Entrance
+from rule_builder.rules import False_, Has, HasGroup, Rule, True_
 from worlds.generic.Rules import add_item_rule
 from .custom_rule import ReachedMinimumDropRate, HasFP
 from .item_data import NEOTwewyItemGroup
 from .items import get_item_groups
-from .location_data import LOCATION_DATA, NEOTwewyLocationType
-from .regions import REGION_NAMES
-from .rule_data import REGION_RULES, SKILL_EVENT_RULES
+from .location_data import LOCATION_DATA, NEOTwewyLocationType, NEOTwewyEventItem
+from .region_data import REGION_NAMES, REGION_ENTRANCES
+from .rule_data import SKILL_EVENT_RULES
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
@@ -26,10 +26,18 @@ def set_all_rules(world: NEOTwewyWorld) -> None:
 
 
 def set_all_entrance_rules(world: NEOTwewyWorld) -> None:
-    for start, end, rule, condition in REGION_RULES:
-        if condition(world):
+    entrance_collection: dict[Entrance, Rule] = {}
+
+    for start, end, rule, condition in REGION_ENTRANCES:
+        if condition(world) and rule is not None:
             entrance = world.get_entrance(f"{start} to {end}")
-            world.set_rule(entrance, rule)
+            if entrance in entrance_collection:
+                entrance_collection[entrance] = entrance_collection[entrance] & rule
+            else:
+                entrance_collection[entrance] = rule
+
+    for entrance, rule in entrance_collection.items():
+        world.set_rule(entrance, rule)
 
 
 def set_all_location_rules(world: NEOTwewyWorld) -> None:
@@ -43,7 +51,7 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
 
 
 def set_completion_condition(world: NEOTwewyWorld) -> None:
-    world.set_completion_rule(Has("Victory"))
+    world.set_completion_rule(Has(NEOTwewyEventItem.VICTORY.value))
 
 
 def set_item_exception_rules(world: NEOTwewyWorld) -> None:

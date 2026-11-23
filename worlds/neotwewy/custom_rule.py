@@ -10,7 +10,7 @@ from NetUtils import JSONMessagePart
 from rule_builder.field_resolvers import resolve_field
 from rule_builder.rules import Rule
 from .item_data import DROP_INCREASING_THREADS, ITEM_DATA, ITEM_GROUPS
-from .regions import EXPECTED_LEVEL_PER_REGION
+from .region_data import EXPECTED_LEVEL_PER_DAy
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
@@ -126,7 +126,7 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
                 level_multiplier += 0.1
 
             furthest_level = 1
-            for region, level in EXPECTED_LEVEL_PER_REGION.items():
+            for region, level in EXPECTED_LEVEL_PER_DAy.items():
                 if not state.can_reach_region(region, self.player):
                     break
                 furthest_level = level
@@ -169,7 +169,7 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
 
         @override
         def region_dependencies(self) -> dict[str, set[int]]:
-            return {region_name: {id(self)} for region_name in EXPECTED_LEVEL_PER_REGION.keys()}
+            return {region_name: {id(self)} for region_name in EXPECTED_LEVEL_PER_DAy.keys()}
 
         @override
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:

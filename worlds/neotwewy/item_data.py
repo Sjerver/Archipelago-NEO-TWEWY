@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, StrEnum
 from typing import NamedTuple
 
 from BaseClasses import ItemClassification
@@ -29,11 +29,12 @@ class NEOTwewyItemType(Enum):
     Music = 6  # Needed?
     Node = 10
     Skill = 20
+    Keyword = 70
     VIP = 300
     # Add PIN Buttons mostly because of MinamimotoPIN Check can't at base be Y/X
 
 
-class NEOTwewyItemGroup(Enum):
+class NEOTwewyItemGroup(StrEnum):
     COMBAT_PIN = "Combat Pin"
     SECRET_REPORT = "Secret Report"
     MONEY = "Money Pin"
@@ -46,6 +47,7 @@ class NEOTwewyItemGroup(Enum):
     # FOOTWEAR = "Footwear"
     # TWO_PIECE = "Two-Piece"
     # ACCESSORY = "Accessory"
+    JOLI_BECOT_THREADS = "Joli Becot Thread"
 
 
 # ---Item Data Dictionary
@@ -1588,6 +1590,8 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                    [NEOTwewyItemGroup.RARE_METAL], "Unbranded", 0, "None", ),
     "2 FP": NEOTwewyItemData(33004, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
                              [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", ),
+    "3 FP": NEOTwewyItemData(33005, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
+                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", ),
     "SNS Node: Rindo Kanade": NEOTwewyItemData(50000, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                "Unbranded", 0, "None", ),
     "SNS Node: Tosai 'Fret' Furesawa": NEOTwewyItemData(50003, NEOTwewyItemType.Node, ItemClassification.progression,
@@ -1596,12 +1600,24 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                             "Unbranded", 0, "None", ),
     "SNS Node: Sho Minamimoto": NEOTwewyItemData(50007, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                  "Unbranded", 0, "None", ),
+    "SNS Node: Tanzo Kubo": NEOTwewyItemData(50009, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                             "Unbranded", 0, "None", ),
+    "SNS Node: Ayano Kamachi": NEOTwewyItemData(50014, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                                "Unbranded", 0, "None", ),
+    "SNS Node: Fuya Kawahara": NEOTwewyItemData(50015, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                                "Unbranded", 0, "None", ),
     "SNS Node: Eiji Oji": NEOTwewyItemData(50026, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                            "Unbranded", 0, "None", ),
     "SNS Node: Kohei Toyohashi": NEOTwewyItemData(50028, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                   "Unbranded", 0, "None", ),
+    "SNS Node: Yoko Norimoto": NEOTwewyItemData(50029, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                                "Unbranded", 0, "None", ),
     "SNS Node: Katsuhiko Tanimaru": NEOTwewyItemData(50033, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                      "Unbranded", 0, "None", ),
+    "SNS Node: Yuika Kaga": NEOTwewyItemData(50042, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                             "Unbranded", 0, "None", ),
+    "SNS Node: Yusei Iseya": NEOTwewyItemData(50044, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                              "Unbranded", 0, "None", ),
     "SNS Node: Jun Sonobe": NEOTwewyItemData(50064, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                              "Unbranded", 0, "None", ),
     "SNS Node: Akari Minamino": NEOTwewyItemData(50065, NEOTwewyItemType.Node, ItemClassification.progression, [],
@@ -1628,6 +1644,12 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                                     "Unbranded", 0, "None", ),
     "SNS Node: Sayoko Morohoshi": NEOTwewyItemData(50077, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                    "Unbranded", 0, "None", ),
+    "SNS Node: Akira Ishiwa": NEOTwewyItemData(50078, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                               "Unbranded", 0, "None", ),
+    "SNS Node: Kana Inada": NEOTwewyItemData(50079, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                             "Unbranded", 0, "None", ),
+    "SNS Node: Renka Sakuma": NEOTwewyItemData(50080, NEOTwewyItemType.Node, ItemClassification.progression, [],
+                                               "Unbranded", 0, "None", ),
     "SNS Node: Rina Todo": NEOTwewyItemData(50081, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                             "Unbranded", 0, "None", ),
     "SNS Node: Mai Iseya": NEOTwewyItemData(50082, NEOTwewyItemType.Node, ItemClassification.progression, [],
@@ -1759,6 +1781,66 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                                         "Unbranded", 0, "None", ),
     "Bon Appetit (fluffy 'n' sweet)": NEOTwewyItemData(60097, NEOTwewyItemType.Skill, ItemClassification.filler, [],
                                                        "Unbranded", 0, "None", ),
+    "[High quality]": NEOTwewyItemData(710010, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
+                                       "None", ),
+    "[Peace of mind]": NEOTwewyItemData(710020, NEOTwewyItemType.Keyword, ItemClassification.progression, [],
+                                        "Unbranded", 0, "None", ),
+    "[Best friend]": NEOTwewyItemData(710030, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded",
+                                      0, "None", ),
+    "[Low price]": NEOTwewyItemData(710040, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
+                                    "None", ),
+    "[Soul]": NEOTwewyItemData(710050, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                               "None", ),
+    "[Rival]": NEOTwewyItemData(710060, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                "None", ),
+    "[TOWER RECORDS]": NEOTwewyItemData(710070, NEOTwewyItemType.Keyword, ItemClassification.progression, [],
+                                        "Unbranded", 0, "None", ),
+    "[Internet]": NEOTwewyItemData(710080, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                   "None", ),
+    "[Attitude]": NEOTwewyItemData(710090, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                   "None", ),
+    "[Time]": NEOTwewyItemData(710100, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                               "None", ),
+    "[Spain Hill]": NEOTwewyItemData(710110, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
+                                     "None", ),
+    "[Shibuya River]": NEOTwewyItemData(710120, NEOTwewyItemType.Keyword, ItemClassification.progression, [],
+                                        "Unbranded", 0, "None", ),
+    "[Favorite]": NEOTwewyItemData(710130, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                   "None", ),
+    "[World]": NEOTwewyItemData(710140, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                "None", ),
+    "[New characters]": NEOTwewyItemData(710150, NEOTwewyItemType.Keyword, ItemClassification.progression, [],
+                                         "Unbranded", 0, "None", ),
+    "[Bubble tea cafe]": NEOTwewyItemData(710160, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded",
+                                          0, "None", ),
+    "[Curry]": NEOTwewyItemData(710170, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
+                                "None", ),
+    "[Protect]": NEOTwewyItemData(720010, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                  "None", ),
+    "[Meet]": NEOTwewyItemData(720020, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                               "None", ),
+    "[Cry]": NEOTwewyItemData(720030, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                              "None", ),
+    "[Search]": NEOTwewyItemData(720040, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
+                                 "None", ),
+    "[Buy]": NEOTwewyItemData(720050, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                              "None", ),
+    "[Go up]": NEOTwewyItemData(720060, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                "None", ),
+    "[Tell fortune]": NEOTwewyItemData(720070, NEOTwewyItemType.Keyword, ItemClassification.progression, [],
+                                       "Unbranded", 0, "None", ),
+    "[Cherish]": NEOTwewyItemData(720080, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                  "None", ),
+    "[Abandon]": NEOTwewyItemData(720090, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                                  "None", ),
+    "[Important]": NEOTwewyItemData(730010, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded",
+                                    0, "None", ),
+    "[Appropriate]": NEOTwewyItemData(730020, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded",
+                                      0, "None", ),
+    "[Bad]": NEOTwewyItemData(730030, NEOTwewyItemType.Keyword, ItemClassification.progression, [], "Unbranded", 0,
+                              "None", ),
+    "Progressive VIP Unbranded": NEOTwewyItemData(300000, NEOTwewyItemType.VIP, ItemClassification.progression,
+                                                  [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP Joli becot": NEOTwewyItemData(300002, NEOTwewyItemType.VIP, ItemClassification.progression,
                                                    [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP Top o' Topo": NEOTwewyItemData(300001, NEOTwewyItemType.VIP, ItemClassification.progression,
@@ -1771,6 +1853,8 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                                  [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP garagara": NEOTwewyItemData(300006, NEOTwewyItemType.VIP, ItemClassification.progression,
                                                  [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
+    "Progressive VIP NATURAL PUPPY": NEOTwewyItemData(300011, NEOTwewyItemType.VIP, ItemClassification.progression,
+                                                      [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP ConyxCony": NEOTwewyItemData(300004, NEOTwewyItemType.VIP, ItemClassification.progression,
                                                   [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP Tigre PUNKS": NEOTwewyItemData(300003, NEOTwewyItemType.VIP, ItemClassification.progression,
@@ -1780,13 +1864,6 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
 }
 
 # ---Combined data
-
-# List of all threads of the "Joli becot" brand
-JOLI_BECOT_THREADS = [
-    itemName
-    for itemName, itemData in ITEM_DATA.items()
-    if itemData.brand == "Joli becot" and itemData.item_type == NEOTwewyItemType.Costume
-]
 
 # List of all threads that have drop rate increasing abilities
 DROP_INCREASING_THREADS = [itemName for itemName, itemData in ITEM_DATA.items() if itemData.drop_increase > 0]
@@ -1808,6 +1885,9 @@ for item_name, item_data in ITEM_DATA.items():
         ITEM_GROUPS[item_data.element].append(item_name)
     else:
         ITEM_GROUPS[item_data.element] = []
+    # Thread Groups
+    if item_data.brand == "Joli becot" and item_data.item_type == NEOTwewyItemType.Costume:
+        ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value].append(item_name)
 
 # Dict of all items and which groups they belong to
 ITEM_TO_GROUPS: dict[str, list[str]] = {}

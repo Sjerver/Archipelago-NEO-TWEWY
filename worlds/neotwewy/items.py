@@ -10,8 +10,7 @@ from .item_data import (
     ITEM_DATA,
     ITEM_GROUPS,
     ITEM_NAME_TO_ID,
-    ITEM_TO_GROUPS,
-    JOLI_BECOT_THREADS, NEOTwewyItemType,
+    ITEM_TO_GROUPS, NEOTwewyItemType, NEOTwewyItemGroup,
 )
 from .location_data import LOCATION_DATA, LOCATION_INCLUSION, PROGRESSIVE_ELEMENTS, NEOTwewyLocationType
 
@@ -45,7 +44,7 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
     base_classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     item_data = ITEM_DATA[name]
     if (
-            (name in JOLI_BECOT_THREADS and world.options.shops)
+            (name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] and world.options.shops)
             or (name == "Midaregami" and world.options.noise_drops)
             or (
             name in DROP_INCREASING_THREADS and world.options.noise_drops)  # Location access rule is option dependant

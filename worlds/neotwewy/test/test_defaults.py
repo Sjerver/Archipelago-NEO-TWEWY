@@ -11,6 +11,7 @@ class TestDefault(NEOTwewyTestBase):
         "noise_drops": False,
         "min_drop_rate": 30,
         "pig_drops": False,
+        "imprint_keywords": False,
     }
 
     def test_day_entrance_conditions(self) -> None:
@@ -34,14 +35,8 @@ class TestDefault(NEOTwewyTestBase):
                     self.assertRaises(KeyError, self.world.get_location, location_name)
                 if location_data.location_type == NEOTwewyLocationType.Pig:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
-
-    def test_reach_w1_d3_2(self):
-        with self.subTest("Test reaching W1D3'"):
-            # w1d3_2 = self.world.get_region("W1D3'")
-            self.assertFalse(self.can_reach_region("W1D3'"))
-            self.collect_by_name("Secret Report No. 1")
-            self.collect_by_name("Secret Report No. 2")
-            self.assertTrue(self.can_reach_region("W1D3'"))
+                if location_data.location_type == NEOTwewyLocationType.ImprintKeyword:
+                    self.assertRaises(KeyError, self.world.get_location, location_name)
 
 
 class NameTests(NEOTwewyTestBase):
