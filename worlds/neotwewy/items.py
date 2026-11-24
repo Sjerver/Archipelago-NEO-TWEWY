@@ -10,7 +10,7 @@ from .item_data import (
     ITEM_DATA,
     ITEM_GROUPS,
     ITEM_NAME_TO_ID,
-    ITEM_TO_GROUPS, NEOTwewyItemType, NEOTwewyItemGroup,
+    ITEM_TO_GROUPS, NEOTwewyItemType, NEOTwewyItemGroup, EXCHANGE_ITEMS,
 )
 from .location_data import LOCATION_DATA, LOCATION_INCLUSION, PROGRESSIVE_ELEMENTS, NEOTwewyLocationType
 
@@ -50,6 +50,8 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
             name in DROP_INCREASING_THREADS and world.options.noise_drops)  # Location access rule is option dependant
             or name in ITEM_GROUPS["FP_ITEM"]
             or (item_data.element in PROGRESSIVE_ELEMENTS and world.options.pig_drops)
+            or (
+            world.options.shops and (name in EXCHANGE_ITEMS or name in ITEM_GROUPS[NEOTwewyItemGroup.RARE_METAL.value]))
     ):
         base_classification = update_progression(base_classification)
 

@@ -16,6 +16,7 @@ class NEOTwewyItemData(NamedTuple):
     brand: str = "Unbranded"
     drop_increase: int = 0
     element: str = "None"
+    count: int = 1
 
 
 class NEOTwewyItemType(Enum):
@@ -1583,15 +1584,15 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
     "(CD) Track 31": NEOTwewyItemData(32050, NEOTwewyItemType.Music, ItemClassification.filler, [], "Unbranded", 0,
                                       "None", ),
     "5 FP": NEOTwewyItemData(33001, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
-                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", ),
+                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 5, ),
     "3x Rare Metal": NEOTwewyItemData(33002, NEOTwewyItemType.Badge, ItemClassification.filler,
-                                      [NEOTwewyItemGroup.RARE_METAL], "Unbranded", 0, "None", ),
+                                      [NEOTwewyItemGroup.RARE_METAL], "Unbranded", 0, "None", 3, ),
     "3x Tektite": NEOTwewyItemData(33003, NEOTwewyItemType.Badge, ItemClassification.filler,
-                                   [NEOTwewyItemGroup.RARE_METAL], "Unbranded", 0, "None", ),
+                                   [NEOTwewyItemGroup.RARE_METAL], "Unbranded", 0, "None", 3, ),
     "2 FP": NEOTwewyItemData(33004, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
-                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", ),
+                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 2, ),
     "3 FP": NEOTwewyItemData(33005, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
-                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", ),
+                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 3, ),
     "SNS Node: Rindo Kanade": NEOTwewyItemData(50000, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                "Unbranded", 0, "None", ),
     "SNS Node: Tosai 'Fret' Furesawa": NEOTwewyItemData(50003, NEOTwewyItemType.Node, ItemClassification.progression,
@@ -1861,6 +1862,31 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                                     [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
     "Progressive VIP RyuGu": NEOTwewyItemData(300005, NEOTwewyItemType.VIP, ItemClassification.progression,
                                               [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None", ),
+}
+
+EXCHANGE_ITEMS: dict[str, int] = {
+    "Adamantite": 0,
+    "Orichalcum": 0,
+    "Dilaton": 0,
+    "Shadow Matter": 0,
+    "Dark Matter": 0,
+    "Jungle King": 0,
+    "Rare Metal": 6,
+    "Tektite": 2,
+    "Force Rounds": 1,
+    "Flyin' High": 0,
+    "Rapturous Rabbits": 0,
+    "Don't Miss Your Shot": 0,
+    "Azamaru": 0,
+    "Blizzard Bunny": 0,
+    "Axion": 0,
+    "Fuel to the Fire": 0,
+    "Frog": 0,
+    "Scarletite": 0,
+    "Sfermion": 0,
+    "Dibaryon": 0,
+    "Taikokane": 0,
+    "Puffer": 0,
 }
 
 # ---Combined data

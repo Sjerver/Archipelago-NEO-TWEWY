@@ -29,13 +29,18 @@ class TestDefault(NEOTwewyTestBase):
     def test_other_locations_not_in_world(self):
         with self.subTest("Test that no shop locations are in world"):
             for location_name, location_data in LOCATION_DATA.items():
-                if location_data.location_type == NEOTwewyLocationType.Shop:
+                if location_data.lock:
+                    try:
+                        self.world.get_location(location_name)
+                    except KeyError:
+                        self.fail(f"Locked location {location_name} not in world")
+                elif location_data.location_type == NEOTwewyLocationType.Shop:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
-                if location_data.location_type == NEOTwewyLocationType.NoiseDrop:
+                elif location_data.location_type == NEOTwewyLocationType.NoiseDrop:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
-                if location_data.location_type == NEOTwewyLocationType.Pig:
+                elif location_data.location_type == NEOTwewyLocationType.Pig:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
-                if location_data.location_type == NEOTwewyLocationType.ImprintKeyword:
+                elif location_data.location_type == NEOTwewyLocationType.ImprintKeyword:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
 
 

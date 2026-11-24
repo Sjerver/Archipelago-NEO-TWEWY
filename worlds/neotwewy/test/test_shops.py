@@ -1,5 +1,27 @@
+from unittest import TestCase
+
+from worlds.neotwewy.item_data import EXCHANGE_ITEMS, ITEM_DATA, NEOTwewyItemGroup
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
+
+
+class TestExchangeCounts(TestCase):
+    def test_exchange_count(self):
+        for item_name, total in EXCHANGE_ITEMS.items():
+            with self.subTest(f"Test that enough of {item_name} as an exchange item are in locations"):
+                count = 0
+                alternative_items = {}
+                if NEOTwewyItemGroup.RARE_METAL in ITEM_DATA[item_name].item_groups:
+                    for item, data in ITEM_DATA.items():
+                        if item.endswith(item_name):
+                            alternative_items.update({item: data.count})
+
+                for location_name, data in LOCATION_DATA.items():
+                    if data.og_item == item_name:
+                        count = count + 1
+                    elif data.og_item in alternative_items:
+                        count = count + alternative_items[data.og_item]
+                self.assertTrue(count >= total)
 
 
 class TestDefault(NEOTwewyTestBase):
@@ -49,3 +71,23 @@ class TestDefault(NEOTwewyTestBase):
             self.collect_by_name("Progressive VIP garagara")
             self.assertTrue(vip_location.can_reach(self.multiworld.state))
             self.assertTrue(self.world.get_location("[VIP] garagara Level 2").can_reach(self.multiworld.state))
+
+    def test_exchanges(self):
+        with self.subTest("Test that exchange location are accessible"):
+            loc_name = "[Shop] W1D5 - HOG FANG UFO Rescue (Trade)"
+
+            self.assertFalse(self.can_reach_location(loc_name))
+            self.collect_by_name("Secret Report No. 1")
+            self.collect_by_name("Secret Report No. 2")
+            self.collect_by_name("Secret Report No. 3")
+            self.collect_by_name("Secret Report No. 4")
+            self.assertFalse(self.can_reach_location(loc_name))
+            self.collect_by_name("Shredded Jeans")
+            self.assertFalse(self.can_reach_location(loc_name))
+            # 3 Rare Metal are already in locked locations
+            rare_metal_1 = self.get_item_by_name("Rare Metal")
+            rare_metal_3 = self.get_item_by_name("3x Rare Metal")
+            self.collect(rare_metal_1)
+            self.assertFalse(self.can_reach_location(loc_name))
+            self.collect(rare_metal_3)
+            self.assertTrue(self.can_reach_location(loc_name))

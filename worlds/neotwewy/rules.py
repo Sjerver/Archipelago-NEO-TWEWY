@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 
 NEW_FP_COSTS = {}
 
+
 def set_all_rules(world: NEOTwewyWorld) -> None:
     set_all_entrance_rules(world)
     set_all_location_rules(world)
@@ -41,13 +42,27 @@ def set_all_entrance_rules(world: NEOTwewyWorld) -> None:
 
 
 def set_all_location_rules(world: NEOTwewyWorld) -> None:
-    set_vip_rules(world)
+    location_rule_collection: dict[Location, Rule] = {}
+
+    def combine_location_rules(collection_new: dict[Location, Rule]) -> None:
+        for location, rule in collection_new.items():
+            if location in location_rule_collection:
+                location_rule_collection[location] = location_rule_collection[location] & rule
+            else:
+                location_rule_collection[location] = rule
+
+    combine_location_rules(set_vip_rules(world))
     if world.options.noise_drops:
-        set_noise_drop_location_rules(world)
+        combine_location_rules(set_noise_drop_location_rules(world))
     if world.options.pig_drops:
-        set_pig_drop_location_rules(world)
-    set_skill_rules(world)
-    set_event_location_rules(world)
+        combine_location_rules(set_pig_drop_location_rules(world))
+    combine_location_rules(set_skill_rules(world))
+    combine_location_rules(set_event_location_rules(world))
+    if world.options.shops:
+        combine_location_rules(set_exchange_rules(world))
+
+    for location, rule in location_rule_collection.items():
+        world.set_rule(location, rule)
 
 
 def set_completion_condition(world: NEOTwewyWorld) -> None:
@@ -64,13 +79,16 @@ def set_item_exception_rules(world: NEOTwewyWorld) -> None:
                 )
 
 
-def set_event_location_rules(world: NEOTwewyWorld) -> None:
+def set_event_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
     for skill, rule in SKILL_EVENT_RULES:
         loc = world.get_location(skill)
-        world.set_rule(loc, rule)
+        location_rule_collection[loc] = rule
+    return location_rule_collection
 
 
-def set_vip_rules(world: NEOTwewyWorld) -> None:
+def set_vip_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
     for location, data in LOCATION_DATA.items():
         if world.options.shops and data.location_type == NEOTwewyLocationType.Shop:
             if "(VIP" in location:
@@ -81,7 +99,7 @@ def set_vip_rules(world: NEOTwewyWorld) -> None:
                 item_name = "Progressive VIP " + brand
 
                 has_vip_level = Has(item_name, vip_level)
-                world.set_rule(world_location, has_vip_level)
+                location_rule_collection[world_location] = has_vip_level
         elif world.options.sns and data.location_type == NEOTwewyLocationType.SocialNode:
             if "Reach VIP Level 3 for" in location:
                 world_location = world.get_location(location)
@@ -89,17 +107,19 @@ def set_vip_rules(world: NEOTwewyWorld) -> None:
                 item_name = "Progressive VIP " + brand
 
                 has_vip_level = Has(item_name, 2)
-                world.set_rule(world_location, has_vip_level)
+                location_rule_collection[world_location] = has_vip_level
         elif data.location_type == NEOTwewyLocationType.VIP:
             world_location = world.get_location(location)
             brand = data.brand
             vip_level = int(location[-1:]) - 1
             item_name = "Progressive VIP " + brand
             has_vip_level = Has(item_name, vip_level)
-            world.set_rule(world_location, has_vip_level)
+            location_rule_collection[world_location] = has_vip_level
+    return location_rule_collection
 
 
-def set_noise_drop_location_rules(world: NEOTwewyWorld) -> None:
+def set_noise_drop_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
     for location, data in LOCATION_DATA.items():
         if data.location_type == NEOTwewyLocationType.NoiseDrop:
             world_location = world.get_location(location)
@@ -122,10 +142,13 @@ def set_noise_drop_location_rules(world: NEOTwewyWorld) -> None:
             can_reasonably_drop = ReachedMinimumDropRate(data.chance, data.chainable, data.blue_noise)
 
             can_reasonably_drop = can_reasonably_drop & difficulty_available
-            world.set_rule(world_location, can_reasonably_drop)
+            # world.set_rule(world_location, can_reasonably_drop)
+            location_rule_collection[world_location] = can_reasonably_drop
+    return location_rule_collection
 
 
-def set_pig_drop_location_rules(world: NEOTwewyWorld) -> None:
+def set_pig_drop_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
     for location, data in LOCATION_DATA.items():
         if data.location_type == NEOTwewyLocationType.Pig:
             world_location = world.get_location(location)
@@ -133,13 +156,15 @@ def set_pig_drop_location_rules(world: NEOTwewyWorld) -> None:
                 elemental_rule = True_()
                 for element in data.elements:
                     elemental_rule = elemental_rule & HasGroup(element)
-                world.set_rule(world_location, elemental_rule)
+                location_rule_collection[world_location] = elemental_rule
+    return location_rule_collection
 
 
-def set_skill_rules(world: NEOTwewyWorld) -> None:
+def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
     if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" not in world.slot_data_UT:
         print("Early rule skill stop")
-        return
+        return location_rule_collection
     items = world.multiworld.get_items()
 
     five = [5 for i in items if i.name == "5 FP"]
@@ -195,4 +220,15 @@ def set_skill_rules(world: NEOTwewyWorld) -> None:
             parent_rule = parent_rule & Has(parent)
 
         total_rule = fp_rule & item_rule & parent_rule
-        world.set_rule(location, total_rule)
+        # world.set_rule(location, total_rule)
+        location_rule_collection[location] = total_rule
+    return location_rule_collection
+
+
+def set_exchange_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
+    for location, data in LOCATION_DATA.items():
+        exchange = data.exchange
+        if exchange is not None:
+            location_rule_collection[world.get_location(location)] = exchange
+    return location_rule_collection

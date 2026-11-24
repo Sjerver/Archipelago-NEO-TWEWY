@@ -51,31 +51,6 @@ DAY_REGIONS: list[str] = [
     # "W4D1",  # Another Day
 ]
 
-EXPECTED_LEVEL_PER_DAy: dict[str, int] = {
-    "W1D1": 2,
-    "W1D2": 4,
-    "W1D3": 7,
-    "W1D4": 9,
-    "W1D5": 14,
-    "W1D6": 20,
-    # "W1D7": 25,
-    # "W2D1": 26,
-    # "W2D2": 27,
-    # "W2D3": 29,
-    # "W2D4": 32,
-    # "W2D5": 34,
-    # "W2D6": 35,
-    # "W2D7": 36,
-    # "W3D1": 37,
-    # "W3D2": 38,
-    # "W3D3": 40,
-    # "W3D4": 45,
-    # "W3D5": 47,
-    # "W3D6": 50,
-    # "W3D7": 53,
-    # "W4D1": 80,
-}
-
 DAY_REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
     ("W1D0", "W1D1", None, lambda world: True),
     # W1D1
@@ -138,14 +113,14 @@ DAY_REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld]
 
 
 NOISE_REGIONS: list[str] = [
-    "[Noise] Swing Shark", "[Noise] Fuya", "[Noise] Psyched Societist", "[Noise] Jelly Madchester",
-    "[Noise] Mosh Grizzly", "[Noise] Decadraven", "[Noise] Drum 'n' Stinger (Boss)", "[Noise] Deep Rivers Societist",
-    "[Noise] Go-go Beringei", "[Noise] Emo Puffer (Boss)", "[Noise] Garage Wolf", "[Noise] Dixiefrog",
-    "[Noise] Break Stinger", ]
+    "[Noise] Jelly Madchester", "[Noise] Deep Rivers Societist", "[Noise] Garage Wolf", "[Noise] Fuya",
+    "[Noise] Break Stinger", "[Noise] Dixiefrog", "[Noise] Swing Shark", "[Noise] Mosh Grizzly",
+    "[Noise] Drum 'n' Stinger (Boss)", "[Noise] Emo Puffer (Boss)", "[Noise] Go-go Beringei", "[Noise] Decadraven",
+    "[Noise] Psyched Societist", ]
 
 VIP_REGIONS: list[str] = [
-    "Brand ConyxCony", "Brand Shepherd House", "Brand Tigre PUNKS", "Brand HOG FANG", "Brand garagara", "Brand RyuGu",
-    "Brand Gatto Nero", "Brand Joli becot", "Brand NATURAL PUPPY", "Brand Top o' Topo", ]
+    "Brand Joli becot", "Brand NATURAL PUPPY", "Brand Top o' Topo", "Brand Tigre PUNKS", "Brand HOG FANG",
+    "Brand garagara", "Brand ConyxCony", "Brand RyuGu", "Brand Gatto Nero", "Brand Shepherd House", ]
 
 # ---Generated Data End
 

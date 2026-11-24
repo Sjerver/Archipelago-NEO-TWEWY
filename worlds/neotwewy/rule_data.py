@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from rule_builder.rules import HasAll, Rule, Or
+from rule_builder.rules import And, Has, HasAll, Rule, Or
+from .custom_rule import HasCountValue
 
 if TYPE_CHECKING:
     pass
@@ -14,6 +15,12 @@ SKILL_EVENT_RULES: list[tuple[str, Rule]] = [
 
 # ---Generated Rules Start
 
+
+EXCHANGE_RULES: dict[int, Rule] = {
+    4: And(HasCountValue("Rare Metal", 3), HasCountValue("Tektite", 2)),
+    5: And(Has("Force Rounds", 1), HasCountValue("Rare Metal", 4)),
+    15: HasCountValue("Rare Metal", 6),
+}
 
 IMPRINT_RULES: dict[str, Rule] = {
     "Imprint Ryoji Good": Or(HasAll("[Peace of mind]", "[Protect]"), HasAll("[Best friend]", "[Meet]")),
