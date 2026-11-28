@@ -17,9 +17,8 @@ SKILL_EVENT_RULES: list[tuple[str, Rule]] = [
 
 
 EXCHANGE_RULES: dict[int, Rule] = {
-    4: And(HasCountValue("Rare Metal", 3), HasCountValue("Tektite", 2)),
-    5: And(Has("Force Rounds", 1), HasCountValue("Rare Metal", 4)),
-    15: HasCountValue("Rare Metal", 6),
+    5: And(Has("Force Rounds", 1), HasCountValue("Rare Metal", 1)),
+    15: HasCountValue("Rare Metal", 3),
 }
 
 IMPRINT_RULES: dict[str, Rule] = {

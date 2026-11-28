@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import random
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
@@ -29,7 +28,7 @@ def get_item_groups(item_to_get: Item) -> list[str] | list[None]:
 def get_random_filler_item_name(world: NEOTwewyWorld) -> str:
     filler_items = [item for item, data in ITEM_DATA.items() if
                     data.item_classification in [ItemClassification.filler, ItemClassification.skip_balancing]]
-    return random.choice(filler_items)
+    return world.random.choice(filler_items)
 
 
 def update_progression(old_classification: ItemClassification) -> ItemClassification:
@@ -99,7 +98,7 @@ def create_all_items(world: NEOTwewyWorld) -> None:
         else:
             new_item_pool.append(item)
     item_pool = new_item_pool
-    random.shuffle(discarded_items)
+    world.random.shuffle(discarded_items)
     # print(f"Unique filler {len(unique_filler)}")
     # print(len(item_pool))
 
@@ -111,6 +110,7 @@ def create_all_items(world: NEOTwewyWorld) -> None:
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
 
+    # TODO Use a different create filler here
     new_filler = [world.create_filler(discarded_items) for _ in range(needed_number_of_filler_items)]
     item_pool += new_filler
     world.multiworld.itempool += item_pool

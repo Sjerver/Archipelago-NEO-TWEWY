@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import random
 from typing import TYPE_CHECKING
 
 from BaseClasses import Location, Entrance
@@ -186,9 +185,9 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     if world.options.fp_cost == world.options.fp_cost.option_cumulative:
         skill_locations = sorted(skill_locations, key=lambda x: REGION_NAMES.index(LOCATION_DATA[x.name].region))
     elif world.options.fp_cost == world.options.fp_cost.option_randomize:
-        random.shuffle(skill_locations)
+        world.random.shuffle(skill_locations)
 
-    fp_random = [random.randint(1, fp_limit) for _ in skill_locations]
+    fp_random = [world.random.randint(1, fp_limit) for _ in skill_locations]
 
     for index, location in enumerate(skill_locations):
         name = location.name

@@ -368,10 +368,6 @@ SHOP_GOODS: dict[str, NEOTwewyLocationData] = {
                                                                                 NEOTwewyLocationType.Shop, "",
                                                                                 brand="NATURAL PUPPY",
                                                                                 exchange=EXCHANGE_RULES[5]),
-    "[Shop] W1D5 - NATURAL PUPPY Glitter Beam (Trade)": NEOTwewyLocationData(202322, "Glitter Beam", "W1D5-Spain I",
-                                                                             NEOTwewyLocationType.Shop, "",
-                                                                             brand="NATURAL PUPPY",
-                                                                             exchange=EXCHANGE_RULES[4]),
     "[Shop] W1D5 - Joli becot PARCO Branch Denim Jacket": NEOTwewyLocationData(202404, "Denim Jacket", "W1D5-Spain I",
                                                                                NEOTwewyLocationType.Shop, "",
                                                                                brand="Joli becot"),
@@ -655,6 +651,8 @@ PIG_DATA: dict[str, NEOTwewyLocationData] = {
                                                                NEOTwewyLocationType.Pig, ""),
     "[Pig] W1D5 - Pig Dooble (Story)": NEOTwewyLocationData(410012, "5 Yen", "W1D5-Scramble", NEOTwewyLocationType.Pig,
                                                             ""),
+    "[Pig] W1D5 - Pig Doble (Fuya)": NEOTwewyLocationData(410013, "10000 Yen", "W1D5-Boss", NEOTwewyLocationType.Pig,
+                                                          ""),
 }
 
 DLC_DATA: dict[str, NEOTwewyLocationData] = {
@@ -904,6 +902,9 @@ SKILL_DATA: dict[str, NEOTwewyLocationData] = {
                                                                       'SNS Node: Nagi Usui']),
     "[Skill] Sumire Chiba": NEOTwewyLocationData(600061, "Axion", "W1D4", NEOTwewyLocationType.Skill, "", lock=True,
                                                  fp_cost=2, parent_nodes=['SNS Node: Eiji Oji', 'SNS Node: Nagi Usui']),
+    "[Skill] Genzo Koitabashi": NEOTwewyLocationData(600063, "Turquoise Headband", "W1D4", NEOTwewyLocationType.Skill,
+                                                     "", lock=True, fp_cost=2, parent_nodes=['SNS Node: Yudai Miki',
+                                                                                             "SNS Node: Tosai 'Fret' Furesawa"]),
     "[Skill] Hirofumi Itoguchi": NEOTwewyLocationData(600064, "Bon Appetit (Vegelovers)", "W1D4",
                                                       NEOTwewyLocationType.Skill, "", lock=True, fp_cost=1,
                                                       parent_nodes=['SNS Node: Sumire Chiba', 'SNS Node: Eiji Oji',
@@ -920,9 +921,21 @@ SKILL_DATA: dict[str, NEOTwewyLocationData] = {
     "[Skill] Renka Sakuma": NEOTwewyLocationData(600068, "Lacy Bustier", "W1D5", NEOTwewyLocationType.Skill, "",
                                                  lock=True, fp_cost=2,
                                                  parent_nodes=['SNS Node: Eiji Oji', 'SNS Node: Nagi Usui']),
+    "[Skill] Rina Todo": NEOTwewyLocationData(600069, "Pink Press-On Nails", "W1D5", NEOTwewyLocationType.Skill, "",
+                                              lock=True, fp_cost=2,
+                                              parent_nodes=['SNS Node: Renka Sakuma', 'SNS Node: Eiji Oji',
+                                                            'SNS Node: Nagi Usui']),
     "[Skill] Mai Iseya": NEOTwewyLocationData(600070, "Flower Scrunchie", "W1D5", NEOTwewyLocationType.Skill, "",
                                               lock=True, fp_cost=2,
                                               parent_nodes=['SNS Node: Yusei Iseya', 'SNS Node: Sho Minamimoto']),
+    "[Skill] Shinobu Sato": NEOTwewyLocationData(600080, "Porcelain Blossom", "W1D5", NEOTwewyLocationType.Skill, "",
+                                                 lock=True, fp_cost=2,
+                                                 parent_nodes=['SNS Node: Rieko Kawahara', 'SNS Node: Kana Inada',
+                                                               'SNS Node: Yusei Iseya', 'SNS Node: Sho Minamimoto']),
+    "[Skill] Rieko Kawahara": NEOTwewyLocationData(600081, "Bon Appetit (Kyoto Sweets)", "W1D5",
+                                                   NEOTwewyLocationType.Skill, "", lock=True, fp_cost=1,
+                                                   parent_nodes=['SNS Node: Kana Inada', 'SNS Node: Yusei Iseya',
+                                                                 'SNS Node: Sho Minamimoto']),
 }
 
 KEYWORD_DATA: dict[str, NEOTwewyLocationData] = {
