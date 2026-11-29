@@ -1593,6 +1593,8 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                              [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 2, ),
     "3 FP": NEOTwewyItemData(33005, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
                              [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 3, ),
+    "4 FP": NEOTwewyItemData(33006, NEOTwewyItemType.Valuable, ItemClassification.skip_balancing,
+                             [NEOTwewyItemGroup.FP_ITEM], "Unbranded", 0, "None", 4, ),
     "SNS Node: Rindo Kanade": NEOTwewyItemData(50000, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                "Unbranded", 0, "None", ),
     "SNS Node: Tosai 'Fret' Furesawa": NEOTwewyItemData(50003, NEOTwewyItemType.Node, ItemClassification.progression,

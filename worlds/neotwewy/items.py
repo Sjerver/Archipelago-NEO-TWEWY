@@ -75,11 +75,7 @@ def create_all_items(world: NEOTwewyWorld) -> None:
             # DLC can be included without its "original item"
             continue
         # These items can be in item pool
-        if location_data.option == "" or location_data.option is None:
-            item_pool.append(world.create_item(location_data.og_item))
-        else:
-            if getattr(world.options, location_data.option):
-                item_pool.append(world.create_item(location_data.og_item))
+        item_pool.append(world.create_item(location_data.og_item))
 
     # Remove duplicate filler items
     # print(len(item_pool))

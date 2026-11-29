@@ -28,10 +28,10 @@ DAY_REGIONS: list[str] = [
     "W1D5-Hikarie", "W1D5-104", "W1D5-Dogenzaka", "W1D5-DonQuest", "W1D5-O-EAST", "W1D5-Center II",
     "W1D5-Spain II", "W1D5-Replay", "W1D5-Center 15:00", "W1D5-Center 11:00",
     "W1D5-TOWER 13:00", "W1D5-Spain 12:00", "W1D5-Boss", "W1D5-Fangirl", "W1D5-DistractAll",
-
-    "W1D6",  # Currently just for goaling
+    # W1D6 Regions
+    "W1D6",
     # Everything after this point is not fully implemented
-    # "W1D7",
+    # "W1D7",  # Currently just for goaling
     # "W2D1",
     # "W2D2",
     # "W2D3",
@@ -108,6 +108,8 @@ DAY_REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld]
     ("W1D5-Replay", "W1D5-DistractAll", And(IMPRINT_RULES["Imprint Buddy Rapids"], IMPRINT_RULES["13:00 Staff"]),
      lambda world: world.options.imprint_keywords),
     ("W1D5-Boss", "W1D6", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 5), lambda world: True),
+    # W1D6
+    # ("W1D6", "W1D7", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 6), lambda world: True),
 ]
 # ---Generated Data Start
 

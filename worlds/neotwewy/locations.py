@@ -32,23 +32,19 @@ def create_regular_locations(world: NEOTwewyWorld) -> None:
 
         if not LOCATION_INCLUSION[location_data.location_type](world) and not lock:
             continue
-        if location_data.option == "" or location_data.option is None:
-            world.get_region(location_data.region).add_locations(
-                get_location_names_with_ids([location]), NEOTwewyLocation
-            )
+        # Add the location
+        world.get_region(location_data.region).add_locations(
+            get_location_names_with_ids([location]), NEOTwewyLocation
+        )
 
-            # Exclude non chainable noise
-            if (
-                    world.options.deprioritize_non_chain
-                    and location_data.location_type == NEOTwewyLocationType.NoiseDrop
-                    and (not location_data.chainable or location_data.blue_noise)  # TODO: Bossy noise check
-            ):
-                world.get_location(location).progress_type = LocationProgressType.EXCLUDED
-        else:
-            if getattr(world.options, location_data.option):
-                world.get_region(location_data.region).add_locations(
-                    get_location_names_with_ids([location]), NEOTwewyLocation
-                )
+        # Exclude non chainable noise
+        if (
+                world.options.deprioritize_non_chain
+                and location_data.location_type == NEOTwewyLocationType.NoiseDrop
+                and (not location_data.chainable or location_data.blue_noise)  # TODO: Bossy noise check
+        ):
+            world.get_location(location).progress_type = LocationProgressType.EXCLUDED
+
         if lock and not LOCATION_INCLUSION[location_data.location_type](world):
             items.create_item_in_locked_location(world, location_data.og_item, location)
 

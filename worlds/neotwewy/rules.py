@@ -4,11 +4,8 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Location, Entrance
 from rule_builder.rules import False_, Has, HasGroup, Rule, True_
-from worlds.generic.Rules import add_item_rule
 from worlds.neotwewy.custom_rules.reach_min_drop_rate import ReachedMinimumDropRate
 from .custom_rules.has_fp import HasFP
-from .item_data import NEOTwewyItemGroup
-from .items import get_item_groups
 from .location_data import LOCATION_DATA, NEOTwewyLocationType, NEOTwewyEventItem
 from .region_data import REGION_NAMES, REGION_ENTRANCES
 from .rule_data import SKILL_EVENT_RULES
@@ -21,7 +18,6 @@ def set_all_rules(world: NEOTwewyWorld) -> None:
     set_all_entrance_rules(world)
     set_all_location_rules(world)
     set_completion_condition(world)
-    set_item_exception_rules(world)
 
 
 def set_all_entrance_rules(world: NEOTwewyWorld) -> None:
@@ -66,15 +62,6 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
 def set_completion_condition(world: NEOTwewyWorld) -> None:
     world.set_completion_rule(Has(NEOTwewyEventItem.VICTORY.value))
 
-
-def set_item_exception_rules(world: NEOTwewyWorld) -> None:
-    for location, data in LOCATION_DATA.items():
-        if data.combat_pin_only:
-            if data.option == "" or data.option is None or getattr(world.options, data.option):
-                add_item_rule(
-                    world.get_location(location),
-                    lambda item: NEOTwewyItemGroup.COMBAT_PIN.value in get_item_groups(item),
-                )
 
 
 def set_event_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
