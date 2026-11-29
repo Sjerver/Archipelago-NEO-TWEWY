@@ -113,14 +113,14 @@ DAY_REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld]
 
 
 NOISE_REGIONS: list[str] = [
-    "[Noise] Deep Rivers Societist", "[Noise] Swing Shark", "[Noise] Jelly Madchester", "[Noise] Dixiefrog",
-    "[Noise] Psyched Societist", "[Noise] Emo Puffer (Boss)", "[Noise] Go-go Beringei",
-    "[Noise] Drum 'n' Stinger (Boss)", "[Noise] Mosh Grizzly", "[Noise] Fuya", "[Noise] Garage Wolf",
-    "[Noise] Decadraven", "[Noise] Break Stinger", ]
+    "[Noise] Break Stinger", "[Noise] Decadraven", "[Noise] Deep Rivers Societist", "[Noise] Dixiefrog",
+    "[Noise] Drum 'n' Stinger (Boss)", "[Noise] Emo Puffer (Boss)", "[Noise] Fuya", "[Noise] Garage Wolf",
+    "[Noise] Go-go Beringei", "[Noise] Jelly Madchester", "[Noise] Mosh Grizzly", "[Noise] Psyched Societist",
+    "[Noise] Swing Shark", ]
 
 VIP_REGIONS: list[str] = [
-    "Brand Gatto Nero", "Brand Joli becot", "Brand garagara", "Brand HOG FANG", "Brand Tigre PUNKS", "Brand RyuGu",
-    "Brand NATURAL PUPPY", "Brand ConyxCony", "Brand Top o' Topo", "Brand Shepherd House", ]
+    "Brand ConyxCony", "Brand Gatto Nero", "Brand HOG FANG", "Brand Joli becot", "Brand NATURAL PUPPY", "Brand RyuGu",
+    "Brand Shepherd House", "Brand Tigre PUNKS", "Brand Top o' Topo", "Brand garagara", ]
 
 # ---Generated Data End
 

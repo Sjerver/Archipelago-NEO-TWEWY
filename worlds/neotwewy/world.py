@@ -28,6 +28,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
     item_name_groups = item_data.ITEM_GROUPS
 
     slot_data_UT: dict[str, Any] = {}
+    new_fp_costs: dict[int, int] = {}
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -57,7 +58,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
         options_dict = self.options.as_dict("prevent_out_of_logic", "min_drop_rate", "dlc_options",
                                             "soundsurf", "sns", "shops", "cutscene_skip_speed", "shop_hints",
                                             "skill_hints")
-        options_dict["fp_costs"] = rules.NEW_FP_COSTS
+        options_dict["fp_costs"] = self.new_fp_costs
 
         if self.options.secret_report_hints:
             secret_report_hints: dict[int, tuple[int, int | None, int]] = {}

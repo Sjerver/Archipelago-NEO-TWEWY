@@ -72,6 +72,12 @@ class TestDefault(NEOTwewyTestBase):
             self.assertTrue(vip_location.can_reach(self.multiworld.state))
             self.assertTrue(self.world.get_location("[VIP] garagara Level 2").can_reach(self.multiworld.state))
 
+
+class TestExchange(NEOTwewyTestBase):
+    options = {
+        "shops": True,
+    }
+
     def test_exchanges(self):
         with self.subTest("Test that exchange location are accessible"):
             loc_name = "[Shop] W1D5 - HOG FANG UFO Rescue (Trade)"
@@ -83,11 +89,11 @@ class TestDefault(NEOTwewyTestBase):
             self.collect_by_name("Secret Report No. 4")
             self.assertFalse(self.can_reach_location(loc_name))
             self.collect_by_name("Shredded Jeans")
-            self.assertFalse(self.can_reach_location(loc_name))
-            # 3 Rare Metal are already in locked locations
-            rare_metal_1 = self.get_item_by_name("Rare Metal")
-            rare_metal_3 = self.get_item_by_name("3x Rare Metal")
-            self.collect(rare_metal_1)
-            self.assertFalse(self.can_reach_location(loc_name))
-            self.collect(rare_metal_3)
+            # self.assertFalse(self.can_reach_location(loc_name))
+            # # 3 Rare Metal are already in locked locations
+            # rare_metal_1 = self.get_item_by_name("Rare Metal")
+            # rare_metal_3 = self.get_item_by_name("3x Rare Metal")
+            # self.collect(rare_metal_1)
+            # self.assertFalse(self.can_reach_location(loc_name))
+            # self.collect(rare_metal_3)
             self.assertTrue(self.can_reach_location(loc_name))

@@ -5,7 +5,8 @@ from typing import TYPE_CHECKING
 from BaseClasses import Location, Entrance
 from rule_builder.rules import False_, Has, HasGroup, Rule, True_
 from worlds.generic.Rules import add_item_rule
-from .custom_rule import ReachedMinimumDropRate, HasFP
+from worlds.neotwewy.custom_rules.reach_min_drop_rate import ReachedMinimumDropRate
+from .custom_rules.has_fp import HasFP
 from .item_data import NEOTwewyItemGroup
 from .items import get_item_groups
 from .location_data import LOCATION_DATA, NEOTwewyLocationType, NEOTwewyEventItem
@@ -14,8 +15,6 @@ from .rule_data import SKILL_EVENT_RULES
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
-
-NEW_FP_COSTS = {}
 
 
 def set_all_rules(world: NEOTwewyWorld) -> None:
@@ -187,7 +186,7 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     elif world.options.fp_cost == world.options.fp_cost.option_randomize:
         world.random.shuffle(skill_locations)
 
-    fp_random = [world.random.randint(1, fp_limit) for _ in skill_locations]
+    fp_random = [world.random.randint(1, fp_limit - 1) for _ in skill_locations]
 
     for index, location in enumerate(skill_locations):
         name = location.name
@@ -197,7 +196,7 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
         if world.options.fp_cost.value == world.options.fp_cost.option_cumulative:
             current_total_cost = min(current_total_cost + data.fp_cost, fp_limit)
             fp_rule = HasFP(current_total_cost)
-            NEW_FP_COSTS[data.id] = current_total_cost
+            world.new_fp_costs[data.id] = current_total_cost
         elif world.options.fp_cost.value == world.options.fp_cost.option_randomize:
             # UT Logic for skill rules
             if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" in world.slot_data_UT:
@@ -206,7 +205,7 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
             else:
                 fp_cost = fp_random[index]
             fp_rule = HasFP(fp_cost)
-            NEW_FP_COSTS[data.id] = fp_cost
+            world.new_fp_costs[data.id] = fp_cost
         elif world.options.fp_cost.value == world.options.fp_cost.option_vanilla:
             fp_rule = HasFP(data.fp_cost)
 

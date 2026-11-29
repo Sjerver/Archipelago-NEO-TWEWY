@@ -1,6 +1,5 @@
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
 from worlds.neotwewy.options import FPCost
-from worlds.neotwewy.rules import NEW_FP_COSTS
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
 TEST_SKILL = "[Skill] Hirofumi Itoguchi"
@@ -77,7 +76,7 @@ class TestSkillCumulativeFP(NEOTwewyTestBase):
 
             # FP Requirement
             location = self.world.get_location(TEST_SKILL)
-            fp_cost = NEW_FP_COSTS[location.address]
+            fp_cost = self.world.new_fp_costs[location.address]
             current_fp = 0
             items = self.multiworld.get_items()
             state = self.multiworld.state
@@ -119,7 +118,7 @@ class TestSkillRandomFP(NEOTwewyTestBase):
 
             # FP Requirement
             location = self.world.get_location(TEST_SKILL)
-            fp_cost = NEW_FP_COSTS[location.address]
+            fp_cost = self.world.new_fp_costs[location.address]
             current_fp = 0
             items = self.multiworld.get_items()
             state = self.multiworld.state

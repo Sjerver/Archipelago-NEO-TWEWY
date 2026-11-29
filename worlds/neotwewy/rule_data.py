@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from rule_builder.rules import And, Has, HasAll, Rule, Or
-from .custom_rule import HasCountValue
+from .custom_rules.has_count_value import HasCountValue
 
 if TYPE_CHECKING:
     pass
