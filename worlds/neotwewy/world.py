@@ -52,7 +52,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
         return self.create_item(self.get_filler_item_name())
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        # visualize_regions(self.multiworld.get_region("W1D1", self.player), f"{self.multiworld.get_out_file_name_base(self.player)}.puml", show_entrance_rules=True)
+        # visualize_regions(self.multiworld.get_region("W1D1", self.player), f"{self.multiworld.get_out_file_name_base(self.player)}.puml", show_entrance_rules=True, show_locations= False)
 
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         options_dict = self.options.as_dict("prevent_out_of_logic", "min_drop_rate", "dlc_options",

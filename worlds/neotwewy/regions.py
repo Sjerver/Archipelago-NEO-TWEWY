@@ -19,5 +19,8 @@ def create_all_regions(world: NEOTwewyWorld) -> None:
 
 
 def connect_regions(world: NEOTwewyWorld) -> None:
+    entrance_names = set()
     for start, end, rule, condition in REGION_ENTRANCES:
-        world.get_region(start).connect(world.get_region(end), f"{start} to {end}")
+        if f"{start} to {end}" not in entrance_names:
+            entrance_names.add(f"{start} to {end}")
+            world.get_region(start).connect(world.get_region(end), f"{start} to {end}")

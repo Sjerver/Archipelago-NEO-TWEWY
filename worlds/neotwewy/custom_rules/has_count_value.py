@@ -27,6 +27,12 @@ class HasCountValue(Rule["NEOTwewyWorld"], game="NEO: The World Ends with You"):
         count = resolve_field(self.count, world, int)
         return self.Resolved(item_name, count, player=world.player, caching_enabled=True)
 
+    @override
+    def __str__(self) -> str:
+        item_name = f", item_name={self.item_name}"
+        count = f", count={self.count}"
+        return f"{self.__class__.__name__}({item_name}{count})"
+
     class Resolved(Rule.Resolved):
         item_name: str
         count: int = 1

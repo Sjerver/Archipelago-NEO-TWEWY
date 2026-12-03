@@ -1,28 +1,6 @@
-from unittest import TestCase
-
 from worlds.neotwewy.item_data import EXCHANGE_ITEMS, ITEM_DATA, NEOTwewyItemGroup
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
-
-
-class TestExchangeCounts(TestCase):
-    def test_exchange_count(self):
-        for item_name, total in EXCHANGE_ITEMS.items():
-            with self.subTest(f"Test that enough of {item_name} as an exchange item are in locations"):
-                count = 0
-                alternative_items = {}
-                if NEOTwewyItemGroup.RARE_METAL in ITEM_DATA[item_name].item_groups:
-                    for item, data in ITEM_DATA.items():
-                        if item.endswith(item_name):
-                            alternative_items.update({item: data.count})
-
-                for location_name, data in LOCATION_DATA.items():
-                    if data.og_item == item_name:
-                        count = count + 1
-                    elif data.og_item in alternative_items:
-                        count = count + alternative_items[data.og_item]
-                self.assertTrue(count >= total)
-
 
 class TestDefault(NEOTwewyTestBase):
     options = {"shops": True}
@@ -73,10 +51,45 @@ class TestDefault(NEOTwewyTestBase):
             self.assertTrue(self.world.get_location("[VIP] garagara Level 2").can_reach(self.multiworld.state))
 
 
+class TestShopRegions(NEOTwewyTestBase):
+    options = {"shops": True, "imprint_keywords": True}
+
+    def test_shop_regions(self):
+        location_name = "[Shop] W1D5 - TOWER RECORDS SHIBUYA (CD) Track 14"
+        self.assertFalse(self.can_reach_location(location_name))
+        # Reach W1D4 Tower records
+        self.collect_by_name("Secret Report No. 1")
+        self.collect_by_name("Secret Report No. 2")
+        self.collect_by_name("Dazzling Denim Cap")
+        self.collect_by_name("Secret Report No. 3")
+        self.assertFalse(self.can_reach_location(location_name))
+
+        # Reach W1D5
+        self.collect_by_name("Secret Report No. 4")
+        self.assertFalse(self.can_reach_region("W1D5-TOWER"))
+        self.assertTrue(self.can_reach_location(location_name))
+
 class TestExchange(NEOTwewyTestBase):
     options = {
         "shops": True,
     }
+
+    def test_exchange_count(self):
+        for item_name, total in EXCHANGE_ITEMS.items():
+            with self.subTest(f"Test that enough of {item_name} as an exchange item are in locations"):
+                count = 0
+                alternative_items = {}
+                if NEOTwewyItemGroup.RARE_METAL in ITEM_DATA[item_name].item_groups:
+                    for item, data in ITEM_DATA.items():
+                        if item.endswith(item_name):
+                            alternative_items.update({item: data.count})
+
+                for location_name, data in LOCATION_DATA.items():
+                    if data.og_item == item_name:
+                        count = count + 1
+                    elif data.og_item in alternative_items:
+                        count = count + alternative_items[data.og_item]
+                self.assertTrue(count >= total)
 
     def test_exchanges(self):
         with self.subTest("Test that exchange location are accessible"):

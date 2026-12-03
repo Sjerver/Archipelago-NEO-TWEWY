@@ -8,9 +8,8 @@ from .custom_rules.has_count_value import HasCountValue
 if TYPE_CHECKING:
     pass
 
-SKILL_EVENT_RULES: list[tuple[str, Rule]] = [
-    # ("Hard Unlocked", HasFP(5) & Has("SNS Node: Sho Minamimoto")),
-    # ("Easy Unlocked", HasFP(1) & Has("SNS Node: Tosai 'Fret' Furesawa")),
+EVENT_RULES: list[tuple[str, Rule]] = [
+
 ]
 
 # ---Generated Rules Start
@@ -19,6 +18,8 @@ SKILL_EVENT_RULES: list[tuple[str, Rule]] = [
 EXCHANGE_RULES: dict[int, Rule] = {
     5: And(Has("Force Rounds", 1), HasCountValue("Rare Metal", 1)),
     15: HasCountValue("Rare Metal", 3),
+    4: And(HasCountValue("Rare Metal", 6), HasCountValue("Tektite", 2)),
+    18: And(HasCountValue("Rare Metal", 9), HasCountValue("Tektite", 4), HasCountValue("Axion", 1)),
 }
 
 IMPRINT_RULES: dict[str, Rule] = {

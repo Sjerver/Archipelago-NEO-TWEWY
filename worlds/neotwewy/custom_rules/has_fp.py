@@ -24,6 +24,11 @@ class HasFP(Rule["NEOTwewyWorld"], game="NEO: The World Ends with You"):
         count = resolve_field(self.count, world, int)
         return self.Resolved(count, player=world.player, caching_enabled=True)
 
+    @override
+    def __str__(self) -> str:
+        count = f", count={self.count}"
+        return f"{self.__class__.__name__}({count})"
+
     class Resolved(Rule.Resolved):
         count: int = 1
 

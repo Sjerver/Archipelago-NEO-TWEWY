@@ -8,7 +8,7 @@ from worlds.neotwewy.custom_rules.reach_min_drop_rate import ReachedMinimumDropR
 from .custom_rules.has_fp import HasFP
 from .location_data import LOCATION_DATA, NEOTwewyLocationType, NEOTwewyEventItem
 from .region_data import REGION_NAMES, REGION_ENTRANCES
-from .rule_data import SKILL_EVENT_RULES
+from .rule_data import EVENT_RULES
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
@@ -32,6 +32,7 @@ def set_all_entrance_rules(world: NEOTwewyWorld) -> None:
                 entrance_collection[entrance] = rule
 
     for entrance, rule in entrance_collection.items():
+        # print(f"{entrance}: {rule}")
         world.set_rule(entrance, rule)
 
 
@@ -54,8 +55,10 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
     combine_location_rules(set_event_location_rules(world))
     if world.options.shops:
         combine_location_rules(set_exchange_rules(world))
+        combine_location_rules(set_day_access_rules(world))
 
     for location, rule in location_rule_collection.items():
+        #print(f"{location}: {rule}")
         world.set_rule(location, rule)
 
 
@@ -66,11 +69,20 @@ def set_completion_condition(world: NEOTwewyWorld) -> None:
 
 def set_event_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     location_rule_collection: dict[Location, Rule] = {}
-    for skill, rule in SKILL_EVENT_RULES:
-        loc = world.get_location(skill)
+    for event, rule in EVENT_RULES:
+        loc = world.get_location(event)
         location_rule_collection[loc] = rule
     return location_rule_collection
 
+
+def set_day_access_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
+    location_rule_collection: dict[Location, Rule] = {}
+    for location, data in LOCATION_DATA.items():
+        day_access = data.dayAccess
+        if day_access is not None:
+            location_rule_collection[world.get_location(location)] = day_access
+
+    return location_rule_collection
 
 def set_vip_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     location_rule_collection: dict[Location, Rule] = {}
@@ -123,10 +135,15 @@ def set_noise_drop_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
             if not world.options.noise_drops:
                 world.set_rule(world_location, difficulty_available)
                 continue
+            if data.chainable_item != "":
+                chainable_condition = Has(data.chainable_item)
+            else:
+                chainable_condition = True_()
 
-            can_reasonably_drop = ReachedMinimumDropRate(data.chance, data.chainable, data.blue_noise)
+            can_reasonably_drop = ReachedMinimumDropRate(data.chance, data.chainable, data.blue_noise,
+                                                         data.chainable_item)
 
-            can_reasonably_drop = can_reasonably_drop & difficulty_available
+            can_reasonably_drop = can_reasonably_drop & difficulty_available & chainable_condition
             # world.set_rule(world_location, can_reasonably_drop)
             location_rule_collection[world_location] = can_reasonably_drop
     return location_rule_collection
@@ -148,15 +165,18 @@ def set_pig_drop_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
 def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     location_rule_collection: dict[Location, Rule] = {}
     if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" not in world.slot_data_UT:
-        print("Early rule skill stop")
+        #print("Early rule skill stop")
         return location_rule_collection
-    items = world.multiworld.get_items()
+    items = world.multiworld.itempool
+    our_items = [item for item in items if item.player == world.player]
 
-    five = [5 for i in items if i.name == "5 FP"]
-    two = [2 for i in items if i.name == "2 FP"]
-    one = [1 for i in items if i.name == "FP"]
+    five = [5 for i in our_items if i.name == "5 FP"]
+    four = [4 for i in our_items if i.name == "4 FP"]
+    three = [3 for i in our_items if i.name == "3 FP"]
+    two = [2 for i in our_items if i.name == "2 FP"]
+    one = [1 for i in our_items if i.name == "FP"]
 
-    available_fp = len(five) * 5 + len(two) * 2 + len(one)
+    available_fp = sum(five) + sum(four) + sum(three) + sum(two) + sum(one)
     total_cost = 0
     current_total_cost = 0
 
@@ -173,7 +193,14 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     elif world.options.fp_cost == world.options.fp_cost.option_randomize:
         world.random.shuffle(skill_locations)
 
-    fp_random = [world.random.randint(1, fp_limit - 1) for _ in skill_locations]
+    fp_random = []
+    current_fp_limit = min(available_fp, total_cost) - 1
+    for _ in skill_locations:
+        fp = world.random.randint(1, current_fp_limit)
+        current_fp_limit = max(1, current_fp_limit - fp)
+        if current_fp_limit == 1:
+            current_fp_limit = min(available_fp, total_cost) - 1
+        fp_random.append(fp)
 
     for index, location in enumerate(skill_locations):
         name = location.name

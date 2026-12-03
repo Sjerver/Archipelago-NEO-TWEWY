@@ -27,25 +27,39 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
     blue_noise: bool = False
     """Is the location only chainable as a blue boss symbol?"""
 
+    chainable_item: str = ""
+    """Special item required to be chainable"""
+
     @override
     def _instantiate(self, world: NEOTwewyWorld) -> Rule.Resolved:
         base_drop_rate = resolve_field(self.base_drop_rate, world, float)
         chainable = resolve_field(self.chainable, world, bool)
         blue_noise = resolve_field(self.blue_noise, world, bool)
+        chainable_item = resolve_field(self.chainable_item, world, str)
         return self.Resolved(
             base_drop_rate,
             world.options.min_drop_rate / 100,
             chainable,
             blue_noise,
+            chainable_item,
             player=world.player,
             caching_enabled=True,
         )
+
+    @override
+    def __str__(self) -> str:
+        base_drop_rate = f", base_drop_rate={self.base_drop_rate}"
+        chainable = f", chainable={self.chainable}"
+        blue_noise = f", blue_noise={self.base_drop_rate}"
+        chainable_item = f", chainable_item={self.chainable_item}"
+        return f"{self.__class__.__name__}({base_drop_rate}{chainable}{blue_noise}{chainable_item})"
 
     class Resolved(Rule.Resolved):
         base_drop_rate: float
         min_drop_rate: float
         chainable: bool = True
         blue_noise: bool = False
+        chainable_item: str = ""
 
         @override
         def _evaluate(self, state: CollectionState) -> bool:
@@ -82,8 +96,12 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
                         # TODO: Techinally we need to calculate available thread slots here
                         drop_multiplier += ITEM_DATA[thread].drop_increase
 
+            chainable = self.chainable
+            if self.chainable_item != "":
+                chainable = chainable and inventory[self.chainable_item] > 0
+
             chain_length = 1
-            if self.chainable and (not self.blue_noise or (self.blue_noise and inventory["Bossy Noise"] > 0)):
+            if chainable and (not self.blue_noise or (self.blue_noise and inventory["Bossy Noise"] > 0)):
                 chain_length = 5
                 if (
                         inventory["Chain Extender"] > 0

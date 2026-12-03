@@ -50,6 +50,23 @@ class Test0Drops(NEOTwewyTestBase):
 
         self.assertTrue(self.can_reach_location(LOWEST_DROP_RATE_LOC))
 
+    def test_chainable_item_condition(self) -> None:
+        location_name = "[Noise] Psyched Societist NORMAL Drop"
+        self.assertFalse(self.can_reach_location(location_name))
+
+        # Reaching W1D5
+        self.collect_by_name("Secret Report No. 1")
+        self.collect_by_name("Midaregami")
+        self.collect_by_name("Secret Report No. 2")
+        self.collect_by_name("Dazzling Denim Cap")
+        self.collect_by_name("Secret Report No. 3")
+        self.collect_by_name("Secret Report No. 4")
+
+        self.assertFalse(self.can_reach_location(location_name))
+        # Reaching W1D6
+        self.collect_by_name("Secret Report No. 5")
+        self.assertTrue(self.can_reach_location(location_name))
+
 
 class Test1000Drops(NEOTwewyTestBase):
     options = {
