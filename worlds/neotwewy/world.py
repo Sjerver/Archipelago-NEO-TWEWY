@@ -80,4 +80,4 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
                 self.slot_data_UT["fp_costs"] = {int(address): fp_cost for address, fp_cost in
                                                  slot_data["options"]["fp_costs"].items()}
                 print(self.slot_data_UT["fp_costs"])
-        rules.set_skill_rules(self)
+        rules.set_all_location_rules(self)

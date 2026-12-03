@@ -57,14 +57,17 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
         combine_location_rules(set_exchange_rules(world))
         combine_location_rules(set_day_access_rules(world))
 
-    for location, rule in location_rule_collection.items():
-        #print(f"{location}: {rule}")
-        world.set_rule(location, rule)
+    if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" not in world.slot_data_UT:
+        # UT initial gen do nothing
+        pass
+    else:
+        for location, rule in location_rule_collection.items():
+            # print(f"{location}: {rule}")
+            world.set_rule(location, rule)
 
 
 def set_completion_condition(world: NEOTwewyWorld) -> None:
     world.set_completion_rule(Has(NEOTwewyEventItem.VICTORY.value))
-
 
 
 def set_event_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
@@ -83,6 +86,7 @@ def set_day_access_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
             location_rule_collection[world.get_location(location)] = day_access
 
     return location_rule_collection
+
 
 def set_vip_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     location_rule_collection: dict[Location, Rule] = {}
@@ -165,7 +169,7 @@ def set_pig_drop_location_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
 def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
     location_rule_collection: dict[Location, Rule] = {}
     if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" not in world.slot_data_UT:
-        #print("Early rule skill stop")
+        # print("Early rule skill stop")
         return location_rule_collection
     items = world.multiworld.itempool
     our_items = [item for item in items if item.player == world.player]
@@ -214,7 +218,7 @@ def set_skill_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
         elif world.options.fp_cost.value == world.options.fp_cost.option_randomize:
             # UT Logic for skill rules
             if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" in world.slot_data_UT:
-                print(world.slot_data_UT)
+                # print(world.slot_data_UT)
                 fp_cost = world.slot_data_UT["fp_costs"][location.address]
             else:
                 fp_cost = fp_random[index]
