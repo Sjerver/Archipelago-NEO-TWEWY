@@ -1643,8 +1643,6 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                                            "Unbranded", 0, "None", ),
     "SNS Node: Sumire Chiba": NEOTwewyItemData(50073, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                "Unbranded", 0, "None", ),
-    "SNS Node: Mitsuhide Tojo": NEOTwewyItemData(50074, NEOTwewyItemType.Node, ItemClassification.progression, [],
-                                                 "Unbranded", 0, "None", ),
     "SNS Node: Genzo Koitabashi": NEOTwewyItemData(50075, NEOTwewyItemType.Node, ItemClassification.progression, [],
                                                    "Unbranded", 0, "None", ),
     "SNS Node: Hirofumi Itoguchi": NEOTwewyItemData(50076, NEOTwewyItemType.Node, ItemClassification.progression, [],
