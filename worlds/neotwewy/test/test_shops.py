@@ -30,7 +30,7 @@ class TestDefault(NEOTwewyTestBase):
 
     def test_VIP(self):
         with self.subTest("Test that VIP location in shop reachable"):
-            vip_location_name = "[Shop] W1D4 - garagara Poncho (VIP 2)"
+            vip_location_name = "[Shop] garagara Poncho (W1D4) (VIP 2)"
             vip_location = self.world.get_location(vip_location_name)
 
             w1d4 = self.world.get_region("W1D4-TOWER")
@@ -55,7 +55,7 @@ class TestShopRegions(NEOTwewyTestBase):
     options = {"shops": True, "imprint_keywords": True}
 
     def test_shop_regions(self):
-        location_name = "[Shop] W1D5 - TOWER RECORDS SHIBUYA (CD) Track 14"
+        location_name = "[Shop] TOWER RECORDS SHIBUYA (CD) Track 14 (W1D5)"
         self.assertFalse(self.can_reach_location(location_name))
         # Reach W1D4 Tower records
         self.collect_by_name("Secret Report No. 1")
@@ -93,7 +93,7 @@ class TestExchange(NEOTwewyTestBase):
 
     def test_exchanges(self):
         with self.subTest("Test that exchange location are accessible"):
-            loc_name = "[Shop] W1D5 - HOG FANG UFO Rescue (Trade)"
+            loc_name = "[Shop] HOG FANG UFO Rescue (W1D5) (Trade)"
 
             self.assertFalse(self.can_reach_location(loc_name))
             self.collect_by_name("Secret Report No. 1")
