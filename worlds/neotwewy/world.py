@@ -72,6 +72,17 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
                             secret_report_hints[item_data.ITEM_DATA[item].id] = (loc.player, loc.address, index)
 
             options_dict["secret_report_hints"] = secret_report_hints
+
+        # Progression pins to prevent loss
+        pin_classification = {}
+        for item, data in item_data.ITEM_DATA.items():
+            if data.item_type != item_data.NEOTwewyItemType.Badge:
+                continue
+            item_in_pool = next(
+                (pool_item for pool_item in self.multiworld.itempool if pool_item.name == item), False)
+            if item_in_pool and item_in_pool.classification.value % 2 == 1:
+                pin_classification[item] = item_in_pool.classification.value
+        options_dict["pin_classification"] = pin_classification
         return {"options": options_dict}
 
     def interpret_slot_data(self, slot_data: dict[str, Any]) -> None:

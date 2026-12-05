@@ -1325,16 +1325,16 @@ KEYWORD_DATA: dict[str, NEOTwewyLocationData] = {
                                                                           NEOTwewyLocationType.ImprintKeyword),
     "[Keyword] W1D5 - (Abandon) Scan @YuikaKaga715": NEOTwewyLocationData(720090, "[Abandon]", "W1D5-Scramble",
                                                                           NEOTwewyLocationType.ImprintKeyword),
-    "[Keyword] W1D6 - (Go) Near Scramble Exit": NEOTwewyLocationData(720100, "[Go]", "W1D6-Center",
-                                                                     NEOTwewyLocationType.ImprintKeyword),
+    "[Keyword] W1D6 - (Go) Near THH/Spain Exit": NEOTwewyLocationData(720100, "[Go]", "W1D6-Center",
+                                                                      NEOTwewyLocationType.ImprintKeyword),
     "[Keyword] W1D5 - (Important) Scan @PetPerfection": NEOTwewyLocationData(730010, "[Important]", "W1D5-TOWER 13:00",
                                                                              NEOTwewyLocationType.ImprintKeyword),
     "[Keyword] W1D5 - (Appropriate) Near Cars": NEOTwewyLocationData(730020, "[Appropriate]", "W1D5-TOWER 13:00",
                                                                      NEOTwewyLocationType.ImprintKeyword),
     "[Keyword] W1D5 - (Bad) Scan @New2Shibuya": NEOTwewyLocationData(730030, "[Bad]", "W1D5-TOWER 13:00",
                                                                      NEOTwewyLocationType.ImprintKeyword),
-    "[Keyword] W1D6 - (Numerous) Near TOWER Records Exit": NEOTwewyLocationData(730040, "[Numerous]", "W1D6-Spain",
-                                                                                NEOTwewyLocationType.ImprintKeyword),
+    "[Keyword] W1D6 - (Numerous) Near THH/TOWER Exit": NEOTwewyLocationData(730040, "[Numerous]", "W1D6-Spain",
+                                                                            NEOTwewyLocationType.ImprintKeyword),
 }
 
 # ---Combined data
