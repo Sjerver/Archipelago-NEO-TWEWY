@@ -22,6 +22,7 @@ class NEOTwewyLocationType(Enum):
     DLC = 6
     SocialNode = 7
     ImprintKeyword = 8
+    ScrambleSlam = 9
     VIP = 300
 
 
@@ -156,7 +157,7 @@ SCENARIO_REWARDS: dict[str, NEOTwewyLocationData] = {
                                                        NEOTwewyLocationType.ScenarioReward),
     "W1D6 - Claim Center Street": NEOTwewyLocationData(1160070, "5000 Yen", "W1D6-Center",
                                                        NEOTwewyLocationType.ScenarioReward),
-    "W1D6 - Claim Tipsy Tose Hall": NEOTwewyLocationData(1160090, "2 Axion", "W1D6-THH",
+    "W1D6 - Claim Tipsy Tose Hall": NEOTwewyLocationData(1160090, "2x Axion", "W1D6-THH",
                                                          NEOTwewyLocationType.ScenarioReward, lock=True),
     "W1D6 - Complete Day": NEOTwewyLocationData(1160110, "3 FP", "W1D6-Udagawa", NEOTwewyLocationType.ScenarioReward),
     "W1D6 - Claim All Areas": NEOTwewyLocationData(1160120, "Got Your Back", "W1D6-Udagawa",
@@ -1337,11 +1338,20 @@ KEYWORD_DATA: dict[str, NEOTwewyLocationData] = {
                                                                             NEOTwewyLocationType.ImprintKeyword),
 }
 
+SCRAMBLE_SLAM: dict[str, NEOTwewyLocationData] = {
+    "[ScrambleSlam] W1D6 Scramble Slam Prize No. 1": NEOTwewyLocationData(800000, "Just Keep Swimmin'!", "W1D6-Udagawa",
+                                                                          NEOTwewyLocationType.ScrambleSlam),
+    "[ScrambleSlam] W1D6 Scramble Slam Prize No. 2": NEOTwewyLocationData(800001, "2x Axion", "W1D6-Udagawa",
+                                                                          NEOTwewyLocationType.ScrambleSlam, lock=True),
+    "[ScrambleSlam] W1D6 Scramble Slam Prize No. 3": NEOTwewyLocationData(800002, "3x 10000 Yen", "W1D6-Udagawa",
+                                                                          NEOTwewyLocationType.ScrambleSlam),
+}
+
 # ---Combined data
 
 LOCATION_DATA: dict[str, NEOTwewyLocationData] = (
         SCENARIO_REWARDS | SHOP_GOODS | DIVE_DATA | ENEMY_DROPS | PIG_DATA | DLC_DATA | SOCIAL_NODE_DATA | VIP_DATA |
-        SKILL_DATA | KEYWORD_DATA
+        SKILL_DATA | KEYWORD_DATA | SCRAMBLE_SLAM
 )
 
 PROGRESSIVE_ELEMENTS: list[str] = [element for data in LOCATION_DATA.values() for element in data.elements]
@@ -1361,4 +1371,5 @@ LOCATION_INCLUSION: dict[NEOTwewyLocationType, Callable[[NEOTwewyWorld], bool | 
     NEOTwewyLocationType.SocialNode: lambda world: world.options.sns,
     NEOTwewyLocationType.VIP: lambda world: True,
     NEOTwewyLocationType.ImprintKeyword: lambda world: world.options.imprint_keywords,
+    NEOTwewyLocationType.ScrambleSlam: lambda world: world.options.scramble_slam,
 }

@@ -57,7 +57,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         options_dict = self.options.as_dict("prevent_out_of_logic", "min_drop_rate", "dlc_options",
                                             "soundsurf", "sns", "shops", "cutscene_skip_speed", "shop_hints",
-                                            "skill_hints")
+                                            "skill_hints", "scramble_points")
         options_dict["fp_costs"] = self.new_fp_costs
 
         if self.options.secret_report_hints:

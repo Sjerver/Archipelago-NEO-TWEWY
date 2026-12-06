@@ -134,13 +134,6 @@ class Skills(Toggle):
     display_name = "Randomize Social Network Skills"
 
 
-class ImprintKeywords(Toggle):
-    """
-    Adds keywords needed for imprinting as items and their unlocks as locations.
-    """
-
-    display_name = "Randomize imprinting keywords"
-
 class FPCost(Choice):
     """
     Per design of this AP world, purchasing a skill in the social network no longer reduces FP, and FP is only required
@@ -157,6 +150,39 @@ class FPCost(Choice):
     option_randomize = 2
 
     default = option_vanilla
+
+
+class ImprintKeywords(Toggle):
+    """
+    Adds keywords needed for imprinting as items and their unlocks as locations.
+    """
+
+    display_name = "Randomize imprinting keywords"
+
+
+class ScrambleSlam(Toggle):
+    """
+    Randomizes the point rewards for Scramble Slams.
+    """
+
+    display_name = "Randomize Scramble Slam rewards"
+
+
+class ScramblePoints(Range):
+    """
+    Percentage of the original point requirement needed to obtain Scramble Slam rewards.
+    Required points are always rounded to the nearest 100.
+
+    Default value is 15 for 15% which results in the following ranges:
+    W1D6: 60,000 -> 9,000 points required for all rewards
+
+    Warning: High values may currently be impossible to achieve in game.
+    """
+
+    display_name = "Scramble Slam Points Reduction"
+    range_start = 1
+    range_end = 100
+    default = 15
 
 
 class CutsceneSkipSpeed(Range):
@@ -216,17 +242,23 @@ class NEOTwewyOptions(PerGameCommonOptions):
     skill_hints: SkillHint
     secret_report_hints: SecretReportHints
     imprint_keywords: ImprintKeywords
+    scramble_slam: ScrambleSlam
+    scramble_points: ScramblePoints
 
 
 option_groups = [
     OptionGroup(
-        "General Gameplay Options", [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords]
+        "General Gameplay Options",
+        [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords]
     ),
     OptionGroup(
         "Noise Options", [NoiseDrops, MinimumDropRateForLogic, DeprioritizeNonChainable, PreventOutOfLogicDrops]
     ),
     OptionGroup(
         "Social Network / Skill Options", [SNS, Skills, FPCost]
+    ),
+    OptionGroup(
+        "Scramble Slam Options", [ScrambleSlam, ScramblePoints]
     ),
     OptionGroup(
         "Hint Options", [ShopHint, SkillHint, SecretReportHints]
