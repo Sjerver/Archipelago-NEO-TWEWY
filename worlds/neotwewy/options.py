@@ -176,12 +176,12 @@ class ScramblePoints(Range):
     Default value is 15 for 15% which results in the following ranges:
     W1D6: 60,000 -> 9,000 points required for all rewards
 
-    Warning: High values may currently be impossible to achieve in game.
+    As high values are impossible to achieve, the current hard cap is 40% => roughly 25,000 points.
     """
 
     display_name = "Scramble Slam Points Reduction"
     range_start = 1
-    range_end = 100
+    range_end = 40
     default = 15
 
 
