@@ -8,6 +8,7 @@ from .region_data import REGION_NAMES, REGION_ENTRANCES
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
 
+
 def create_and_connect_regions(world: NEOTwewyWorld) -> None:
     create_all_regions(world)
     connect_regions(world)

@@ -1,9 +1,9 @@
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
-
 # Current known lowest drop rate: Swing Shark HARD Drop of 0.08
 LOWEST_DROP_RATE_LOC: str = "[Noise] Break Stinger HARD Drop"
+
 
 class Test0Drops(NEOTwewyTestBase):
     options = {
@@ -78,7 +78,6 @@ class Test1000Drops(NEOTwewyTestBase):
         "pig_drops": False,
         "skills": True,
     }
-
 
     def test_lowest_drops(self) -> None:
         self.assertFalse(self.can_reach_location(LOWEST_DROP_RATE_LOC))

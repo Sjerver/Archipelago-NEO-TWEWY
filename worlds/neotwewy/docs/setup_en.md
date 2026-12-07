@@ -6,18 +6,23 @@
 - Melon Loader: [GitHub](https://github.com/LavaGang/MelonLoader/releases/latest)
     - .NET Framework 4.8 may be needed for the
       installer: [Download](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
-- .NET Desktop Runtime 6.0.XX (If not already installed): [Download](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-- NEO: The World Ends with You Archipelago Mod: [GitHub]((https://github.com/Sjerver/NEO-Twewy-Archipelago-Mod/releases))
+- .NET Desktop Runtime 6.0.XX (If not already
+  installed): [Download](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
+- NEO: The World Ends with You Archipelago
+  Mod: [GitHub]((https://github.com/Sjerver/NEO-Twewy-Archipelago-Mod/releases))
 
-## Installing the Archipelago mod to NEO: The World Ends with You 
+## Installing the Archipelago mod to NEO: The World Ends with You
+
 1. Download the [latest release](https://github.com/Sjerver/NEO-Twewy-Archipelago-Mod/releases) of this mod.
 2. Download MelonLoader.Installer.exe from https://github.com/LavaGang/MelonLoader/releases/latest and run it.
-3. Select NEO: The World Ends with You in the list of games.
-   If NEO: The World Ends with You does not appear, click add game manually then browse to NEO: The World Ends with You.exe.
+3. Select NEO: The World Ends with You in the list of games. If NEO: The World Ends with You does not appear, click add
+   game manually then browse to NEO: The World Ends with You.exe.
 4. Click install. If the latest version is not working: Untick Latest and select 0.7.3
 5. Download NEOTwewyArchipelagoMod.zip.
-6. Head to the NEOTwewyArchipelagoMod folder and open up /mods/. If this folder does not exist, run the game and it should appear.
-7. Extract the contents of the .zip file into mods. Ensure the files are not in a subfolder, this mod is not setup for that yet.
+6. Head to the NEOTwewyArchipelagoMod folder and open up /mods/. If this folder does not exist, run the game and it
+   should appear.
+7. Extract the contents of the .zip file into mods. Ensure the files are not in a subfolder, this mod is not setup for
+   that yet.
 8. Edit `Mods/NeoTwewyArchipelago/NEOTwewyArchipelagoConfig.json` to match the Archipelago room you want to connect to.
     - "hostName": "localhost", The server address of the room you want to connect to is hosted on. This is likely going
       to be "archipelago.gg" or "localhost" if hosted locally.
@@ -54,7 +59,8 @@ not be able to receive items nor send checks.
 4. In order to unlock a day you need at least as many Secret Reports as the days number - 1. Example: Week 1 Day 2 needs
    1 Secret Report, Week 1 Day 5 needs 4, Week 3 Day 4 would need 17 Secret Reports etc.
 5. Completing a day without having unlocked the next one, repeats the day from the beginning.
-6. While repeating a day you can press a configured button to skip to the end of the day. The default key is F5 and can be changed in the config file.
+6. While repeating a day you can press a configured button to skip to the end of the day. The default key is F5 and can
+   be changed in the config file.
 7. The 1 Yen Pin has been replaced by the Archipelago Pin representing items from other worlds. This pin is worth 1000
    Yen.
 8. Drop rate increasing threads have a maximum style requirement of 50.
@@ -67,7 +73,6 @@ not be able to receive items nor send checks.
     current days list.
 15. The current objective text is replaced with the latest message received from Archipelago.
 16. The connection status is shown next to the current difficulty.
-
 
 ## Current Known Issue
 

@@ -2,6 +2,7 @@ from worlds.neotwewy.item_data import EXCHANGE_ITEMS, ITEM_DATA, NEOTwewyItemGro
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
+
 class TestDefault(NEOTwewyTestBase):
     options = {"shops": True}
 
@@ -68,6 +69,7 @@ class TestShopRegions(NEOTwewyTestBase):
         self.collect_by_name("Secret Report No. 4")
         self.assertFalse(self.can_reach_region("W1D5-TOWER"))
         self.assertTrue(self.can_reach_location(location_name))
+
 
 class TestExchange(NEOTwewyTestBase):
     options = {
