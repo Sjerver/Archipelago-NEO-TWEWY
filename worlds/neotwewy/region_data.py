@@ -11,6 +11,21 @@ from .location_data import NEOTwewyEventItem
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
 
+
+class NEOTwewyEntrance:
+    from_location: str
+    to_location: str
+    rule: Rule | None = None
+    condition: Callable[[NEOTwewyWorld], bool | Toggle] = lambda world: True
+
+    # TODO: make this iterable?
+    def __init__(self, from_location, to_location, rule, condition):
+        self.from_location = from_location
+        self.to_location = to_location
+        self.rule = rule
+        self.condition = condition
+
+
 DAY_REGIONS: list[str] = [
     "W1D0",
     # W1D1

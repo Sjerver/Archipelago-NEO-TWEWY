@@ -43,12 +43,14 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
     base_classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     item_data = ITEM_DATA[name]
     if (
+            # Entrance Progression
             (name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] and world.options.shops)
             or (name == "Midaregami" and world.options.noise_drops)
+            #Location progression
             or (
             name in DROP_INCREASING_THREADS and world.options.noise_drops)  # Location access rule is option dependant
             or name in ITEM_GROUPS["FP_ITEM"]
-            or (item_data.element in PROGRESSIVE_ELEMENTS and world.options.pig_drops)
+            or (item_data.element in PROGRESSIVE_ELEMENTS)
             or (
             world.options.shops and (name in EXCHANGE_ITEMS or name in ITEM_GROUPS[NEOTwewyItemGroup.RARE_METAL.value]))
     ):

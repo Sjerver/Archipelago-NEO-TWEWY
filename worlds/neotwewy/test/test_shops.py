@@ -95,20 +95,31 @@ class TestExchange(NEOTwewyTestBase):
 
     def test_exchanges(self):
         with self.subTest("Test that exchange location are accessible"):
-            loc_name = "[Shop] HOG FANG UFO Rescue (W1D5) (Trade)"
+            loc_name = "[Shop] MONOCROW Watch Your Step (W1D6) (Trade)"
+            # And(HasCountValue("Rare Metal", 9), HasCountValue("Tektite", 4), HasCountValue("Axion", 1)
 
             self.assertFalse(self.can_reach_location(loc_name))
             self.collect_by_name("Secret Report No. 1")
             self.collect_by_name("Secret Report No. 2")
             self.collect_by_name("Secret Report No. 3")
             self.collect_by_name("Secret Report No. 4")
+            self.collect_by_name("Secret Report No. 5")
             self.assertFalse(self.can_reach_location(loc_name))
             self.collect_by_name("Shredded Jeans")
-            # self.assertFalse(self.can_reach_location(loc_name))
-            # # 3 Rare Metal are already in locked locations
-            # rare_metal_1 = self.get_item_by_name("Rare Metal")
-            # rare_metal_3 = self.get_item_by_name("3x Rare Metal")
-            # self.collect(rare_metal_1)
-            # self.assertFalse(self.can_reach_location(loc_name))
-            # self.collect(rare_metal_3)
+            self.assertFalse(self.can_reach_location(loc_name))
+
+            # inventory = self.multiworld.state.prog_items[self.player]
+            # rare_metals = [ITEM_DATA[item].count * count for item,count in inventory.items() if "Rare Metal" in item]
+            self.assertFalse(self.can_reach_location(loc_name))
+            # W1D6: locked
+            # 6 Axion
+            # 4 Rare Metal
+            # 5 Tektite
+            rare_metal_1 = self.get_item_by_name("Rare Metal")
+            rare_metal_3 = self.get_item_by_name("3x Rare Metal")
+            self.collect(rare_metal_1)  # 5 / 9
+            self.assertFalse(self.can_reach_location(loc_name))
+            self.collect(rare_metal_3)  # 8 / 9
+            self.assertFalse(self.can_reach_location(loc_name))
+            self.collect(rare_metal_1)  # 9 / 9
             self.assertTrue(self.can_reach_location(loc_name))
