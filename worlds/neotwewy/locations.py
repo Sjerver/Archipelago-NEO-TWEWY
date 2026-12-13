@@ -42,7 +42,8 @@ def create_regular_locations(world: NEOTwewyWorld) -> None:
                 world.options.deprioritize_non_chain
                 and location_data.location_type == NEOTwewyLocationType.NoiseDrop
                 and (not location_data.chainable or location_data.blue_noise)  # TODO: Bossy noise check
-        ):
+        ) or (
+                location_data.location_type == NEOTwewyLocationType.ScrambleSlam and world.options.scramble_points * location_data.fp_cost > 25_000):
             world.get_location(location).progress_type = LocationProgressType.EXCLUDED
 
         if lock and not LOCATION_INCLUSION[location_data.location_type](world):

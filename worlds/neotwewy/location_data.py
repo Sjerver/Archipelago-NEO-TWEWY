@@ -1185,11 +1185,14 @@ KEYWORD_DATA: dict[str, NEOTwewyLocationData] = {
 
 SCRAMBLE_SLAM: dict[str, NEOTwewyLocationData] = {
     "[ScrambleSlam] W1D6 Scramble Slam Prize No. 1": NEOTwewyLocationData(800000, "Just Keep Swimmin'!", "W1D6-Udagawa",
-                                                                          NEOTwewyLocationType.ScrambleSlam),
+                                                                          NEOTwewyLocationType.ScrambleSlam,
+                                                                          fp_cost=60000),
     "[ScrambleSlam] W1D6 Scramble Slam Prize No. 2": NEOTwewyLocationData(800001, "2x Axion", "W1D6-Udagawa",
-                                                                          NEOTwewyLocationType.ScrambleSlam, lock=True),
+                                                                          NEOTwewyLocationType.ScrambleSlam, lock=True,
+                                                                          fp_cost=45000),
     "[ScrambleSlam] W1D6 Scramble Slam Prize No. 3": NEOTwewyLocationData(800002, "3x 10000 Yen", "W1D6-Udagawa",
-                                                                          NEOTwewyLocationType.ScrambleSlam),
+                                                                          NEOTwewyLocationType.ScrambleSlam,
+                                                                          fp_cost=30000),
 }
 
 # ---Combined data
