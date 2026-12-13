@@ -137,7 +137,7 @@ SCENARIO_REWARDS: dict[str, NEOTwewyLocationData] = {
                                                          NEOTwewyLocationType.ScenarioReward),
     "W1D5 - Yusei Iseya Quest": NEOTwewyLocationData(1150110, "1000 Yen", "W1D5-Spain I",
                                                      NEOTwewyLocationType.ScenarioReward),
-    "W1D5 - Distract all Societists": NEOTwewyLocationData(1150120, "Axion", "W1D5-DistractAll",
+    "W1D5 - Distract all Societists": NEOTwewyLocationData(1150120, "Axion", "W1D5-Replay",
                                                            NEOTwewyLocationType.ScenarioReward, lock=True),
     "W1D6 - Scramble Pureheart 1": NEOTwewyLocationData(1160010, "Rare Metal", "W1D6-Scramble",
                                                         NEOTwewyLocationType.ScenarioReward, lock=True),
