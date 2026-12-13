@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from rule_builder.cached_world import CachedRuleBuilderWorld
+from rule_builder.rules import Rule
 from . import item_data, items, locations, regions, rules, web_world
 from . import options as neo_twewy_options
 
@@ -29,6 +30,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
 
     slot_data_UT: dict[str, Any] = {}
     new_fp_costs: dict[int, int] = {}
+    entrance_rules: dict[str, Rule] = {}
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -83,6 +85,17 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
             if item_in_pool and item_in_pool.classification.value % 2 == 1:
                 pin_classification[item] = item_in_pool.classification.value
         options_dict["pin_classification"] = pin_classification
+
+        # TODO: Can we have these not in slot data?
+        # Item Groups
+        options_dict["item_groups"] = self.item_name_groups
+
+        # Entrance rules for thinking menu
+        entrance_rules = {}
+        for location, rule in self.entrance_rules.items():
+            entrance_rules[location] = rule.to_dict()
+            # print(entrance_rules[location])
+        options_dict["entrance_rules"] = entrance_rules
         return {"options": options_dict}
 
     def interpret_slot_data(self, slot_data: dict[str, Any]) -> None:

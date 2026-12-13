@@ -13,15 +13,15 @@ if TYPE_CHECKING:
 
 
 class NEOTwewyEntrance:
-    from_location: str
-    to_location: str
+    from_region: str
+    to_region: str
     rule: Rule | None = None
     condition: Callable[[NEOTwewyWorld], bool | Toggle] = lambda world: True
 
     # TODO: make this iterable?
-    def __init__(self, from_location, to_location, rule, condition):
-        self.from_location = from_location
-        self.to_location = to_location
+    def __init__(self, from_region, to_region, rule, condition):
+        self.from_region = from_region
+        self.to_region = to_region
         self.rule = rule
         self.condition = condition
 
@@ -42,7 +42,7 @@ DAY_REGIONS: list[str] = [
     "W1D5", "W1D5-THH", "W1D5-Center I", "W1D5-Spain I", "W1D5-TOWER", "W1D5-Scramble",
     "W1D5-Hikarie", "W1D5-104", "W1D5-Dogenzaka", "W1D5-DonQuest", "W1D5-O-EAST", "W1D5-Center II",
     "W1D5-Spain II", "W1D5-Replay", "W1D5-Center 15:00", "W1D5-Center 11:00",
-    "W1D5-TOWER 13:00", "W1D5-Spain 12:00", "W1D5-Boss", "W1D5-Fangirl", "W1D5-DistractAll",
+    "W1D5-TOWER 13:00", "W1D5-Spain 12:00", "W1D5-Boss", "W1D5-Fangirl",
     # W1D6 Regions
     "W1D6", "W1D6-Dogenzaka", "W1D6-104", "W1D6-Scramble", "W1D6-TOWER", "W1D6-Center", "W1D6-Spain", "W1D6-THH",
     "W1D6-Udagawa",

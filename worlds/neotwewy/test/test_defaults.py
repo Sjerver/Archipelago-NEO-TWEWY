@@ -1,5 +1,6 @@
 from worlds.neotwewy.item_data import ITEM_DATA
 from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
+from worlds.neotwewy.rule_data import LOCATION_RULES
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
 
@@ -76,3 +77,8 @@ class NameTests(NEOTwewyTestBase):
 
             self.assertEqual(len(bad_names), 0,
                              f"NEOTWEWY has {len(bad_names)} locations with non-ASCII characters.\n{bad_names}")
+
+    def test_all_static_location_rules_names(self) -> None:
+        with self.subTest("Test that all locations in static rules exist in location data"):
+            for location in LOCATION_RULES.keys():
+                self.assertTrue(LOCATION_DATA.__contains__(location))

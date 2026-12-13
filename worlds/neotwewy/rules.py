@@ -32,6 +32,7 @@ def set_all_entrance_rules(world: NEOTwewyWorld) -> None:
 
     for entrance, rule in entrance_collection.items():
         # print(f"{entrance}: {rule}")
+        world.entrance_rules[entrance.name] = rule
         world.set_rule(entrance, rule)
 
 
@@ -64,7 +65,7 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
         pass
     else:
         for location, rule in location_rule_collection.items():
-            print(f"{location}: {rule}")
+            # print(f"{location}: {rule}")
             world.set_rule(location, rule)
 
 

@@ -46,7 +46,7 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
             # Entrance Progression
             (name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] and world.options.shops)
             or (name == "Midaregami" and world.options.noise_drops)
-            #Location progression
+            # Location progression
             or (
             name in DROP_INCREASING_THREADS and world.options.noise_drops)  # Location access rule is option dependant
             or name in ITEM_GROUPS["FP_ITEM"]
