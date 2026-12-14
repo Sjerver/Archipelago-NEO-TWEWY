@@ -57,7 +57,7 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
             rules = LOCATION_RULES[world_location.name]
             for neo_rule in rules:
                 rule = neo_rule.rule
-                if neo_rule.condition and rule is not None:
+                if neo_rule.condition(world) and rule is not None:
                     combine_location_rules({world_location: rule})
 
     if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" not in world.slot_data_UT:

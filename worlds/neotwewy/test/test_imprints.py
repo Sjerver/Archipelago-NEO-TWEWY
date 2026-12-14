@@ -38,7 +38,6 @@ class TestKeywords(NEOTwewyTestBase):
             self.collect_by_name("[Important]")
             self.collect_by_name("[Time]")
             self.collect_by_name("[Go up]")
-            self.assertFalse(self.can_reach_region("W1D5-DistractAll"))
+            self.assertFalse(self.can_reach_location(TEST_LOCATION))
             self.collect_by_name("[Tell fortune]")
-            self.assertTrue(self.can_reach_region("W1D5-DistractAll"))
             self.assertTrue(self.can_reach_location(TEST_LOCATION))

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Callable, TYPE_CHECKING
 
 from Options import Toggle
-from rule_builder.rules import And, CanReachRegion, Has, HasAll, HasGroup, Rule, Or
+from rule_builder.rules import And, CanReachRegion, Has, HasGroup, Rule, Or, HasAll
 from .custom_rules.has_count_value import HasCountValue
 from .custom_rules.reach_min_drop_rate import ReachedMinimumDropRate
 from .location_data import NEOTwewyEventItem
@@ -33,18 +33,6 @@ EXCHANGE_RULES: dict[int, Rule] = {
     15: HasCountValue("Rare Metal", 3),
     4: And(HasCountValue("Rare Metal", 6), HasCountValue("Tektite", 2)),
     18: And(HasCountValue("Rare Metal", 9), HasCountValue("Tektite", 4), HasCountValue("Axion", 1)),
-}
-
-IMPRINT_RULES: dict[str, Rule] = {
-    "Imprint Ryoji Good": Or(HasAll("[Peace of mind]", "[Protect]"), HasAll("[Best friend]", "[Meet]")),
-    "Imprint Ryoji Bad": Or(HasAll("[Soul]", "[Cry]"), HasAll("[Rival]", "[Meet]")),
-    "Shut Guy Up": Or(HasAll("[TOWER RECORDS]", "[Buy]"), HasAll("[Internet]", "[Buy]")),
-    "13:00 Staff": Or(HasAll("[Important]", "[Attitude]"), HasAll("[Important]", "[Time]"),
-                      HasAll("[Appropriate]", "[Time]"), HasAll("[Bad]", "[Time]")),
-    "Imprint Buddy Rapids": Or(HasAll("[Shibuya River]", "[Go up]"), HasAll("[TOWER RECORDS]", "[Tell fortune]")),
-    "Fangirl in Crisis": Or(HasAll("[Favorite]", "[Cherish]"), HasAll("[Favorite]", "[Abandon]"),
-                            HasAll("[World]", "[Cherish]"), HasAll("[World]", "[Abandon]"),
-                            HasAll("[New characters]", "[Cherish]"), HasAll("[New characters]", "[Abandon]")),
 }
 
 LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
@@ -496,8 +484,18 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
 # --- Generated Rules End
 LOCATION_RULES_EXTENSION: dict[str, list[NEOTwewyRule]] = {
     'W1D5 - Distract all Societists': [
-        NEOTwewyRule(And(IMPRINT_RULES["Imprint Buddy Rapids"], IMPRINT_RULES["13:00 Staff"]),
-                     lambda world: world.options.imprint_keywords), ],
+        NEOTwewyRule(
+            And(Or(
+                HasAll("[Important]", "[Attitude]"),
+                HasAll("[Important]", "[Time]"),
+                HasAll("[Appropriate]", "[Time]"),
+                HasAll("[Bad]", "[Time]")),
+                Or(HasAll("[Shibuya River]", "[Go up]"),
+                   HasAll("[TOWER RECORDS]", "[Tell fortune]")
+                   )
+            ), lambda world: world.options.imprint_keywords
+        )
+    ],
 }
 
 for location, rules in LOCATION_RULES_EXTENSION.items():
