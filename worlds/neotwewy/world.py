@@ -86,10 +86,6 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
                 pin_classification[item] = item_in_pool.classification.value
         options_dict["pin_classification"] = pin_classification
 
-        # TODO: Can we have these not in slot data?
-        # Item Groups
-        options_dict["item_groups"] = self.item_name_groups
-
         # Entrance rules for thinking menu
         entrance_rules = {}
         for location, rule in self.entrance_rules.items():

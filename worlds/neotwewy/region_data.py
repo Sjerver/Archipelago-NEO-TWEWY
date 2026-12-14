@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Callable, TYPE_CHECKING
 
 from Options import Toggle
-from rule_builder.rules import Rule, HasGroup, Has, And
+from rule_builder.rules import Rule, HasGroup, Has
 from worlds.neotwewy.item_data import NEOTwewyItemGroup
 from worlds.neotwewy.rule_data import IMPRINT_RULES
 from .location_data import NEOTwewyEventItem
@@ -18,7 +18,6 @@ class NEOTwewyEntrance:
     rule: Rule | None = None
     condition: Callable[[NEOTwewyWorld], bool | Toggle] = lambda world: True
 
-    # TODO: make this iterable?
     def __init__(self, from_region, to_region, rule, condition):
         self.from_region = from_region
         self.to_region = to_region
@@ -67,74 +66,6 @@ DAY_REGIONS: list[str] = [
     # "W4D1",  # Another Day
 ]
 
-DAY_REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
-    ("W1D0", "W1D1", None, lambda world: True),
-    # W1D1
-    ("W1D1", "W1D1-Scramble", None, lambda world: True),
-    ("W1D1-Scramble", "W1D1-Hikarie", None, lambda world: True),
-    ("W1D1-Hikarie", "W1D2", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 1), lambda world: True),
-    # W1D2
-    ("W1D2", "W1D2-Scramble", None, lambda world: True),
-    ("W1D2-Scramble", "W1D2-104", None, lambda world: True),
-    ("W1D2-104", "W1D2-Dogenzaka", Has("Midaregami"), lambda world: world.options.noise_drops),
-    ("W1D2-Dogenzaka", "W1D2-O-EAST", None, lambda world: True),
-    ("W1D2-O-EAST", "W1D2-Boss", None, lambda world: True),
-    ("W1D2-Boss", "W1D3", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 2), lambda world: True),
-    # W1D3
-    ("W1D3", "W1D3-Scramble I", None, lambda world: True),
-    ("W1D3-Scramble I", "W1D3-104", None, lambda world: True),
-    ("W1D3-104", "W1D3-Scramble II", None, lambda world: True),
-    ("W1D3-Scramble II", "W1D3-Center", HasGroup(NEOTwewyItemGroup.JOLI_BECOT_THREADS.value, 1),
-     lambda world: world.options.shops),
-    ("W1D3-Center", "W1D3-THH", None, lambda world: True),
-    ("W1D3-THH", "W1D3-Scramble 10:50", None, lambda world: True),
-    ("W1D3-Scramble 10:50", "W1D3-Clear", None, lambda world: True),
-    ("W1D3-Clear", "W1D4", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 3), lambda world: True),
-    # W1D4
-    ("W1D4", "W1D4-THH", None, lambda world: True),
-    ("W1D4-THH", "W1D4-Center", None, lambda world: True),
-    ("W1D4-Center", "W1D4-Scramble", None, lambda world: True),
-    ("W1D4-Scramble", "W1D4-104", None, lambda world: True),
-    ("W1D4-Scramble", "W1D4-Hikarie", None, lambda world: True),
-    ("W1D4-Scramble", "W1D4-TOWER", None, lambda world: True),
-    ("W1D4-104", "W1D4-Dogenzaka", None, lambda world: True),
-    ("W1D4-104", "W1D4-O-EAST", None, lambda world: True),
-    ("W1D4-TOWER", "W1D5", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 4), lambda world: True),
-    # W1D5
-    ("W1D5", "W1D5-THH", None, lambda world: True),
-    ("W1D5-THH", "W1D5-Center I", None, lambda world: True),
-    ("W1D5-Center I", "W1D5-Spain I", IMPRINT_RULES["Imprint Ryoji Good"],
-     lambda world: world.options.imprint_keywords),
-    ("W1D5-Spain I", "W1D5-TOWER", None, lambda world: True),
-    ("W1D5-TOWER", "W1D5-Scramble", IMPRINT_RULES["Shut Guy Up"], lambda world: world.options.imprint_keywords),
-    ("W1D5-Scramble", "W1D5-Fangirl", IMPRINT_RULES["Fangirl in Crisis"], lambda world: world.options.imprint_keywords),
-    ("W1D5-Scramble", "W1D5-Hikarie", None, lambda world: True),
-    ("W1D5-Scramble", "W1D5-104", None, lambda world: True),
-    ("W1D5-104", "W1D5-Dogenzaka", None, lambda world: True),
-    ("W1D5-Dogenzaka", "W1D5-DonQuest", Has(NEOTwewyEventItem.DON_QUEST_W1D4.value), lambda world: True),
-    ("W1D5-104", "W1D5-O-EAST", None, lambda world: True),
-    ("W1D5-Scramble", "W1D5-Center II", None, lambda world: True),
-    ("W1D5-Center II", "W1D5-Spain II", None, lambda world: True),
-    ("W1D5-Spain II", "W1D5-Replay", None, lambda world: True),
-    ("W1D5-Replay", "W1D5-Center 15:00", None, lambda world: True),
-    ("W1D5-Center 15:00", "W1D5-Center 11:00", None, lambda world: True),
-    ("W1D5-Replay", "W1D5-TOWER 13:00", None, lambda world: True),
-    ("W1D5-Replay", "W1D5-Spain 12:00", None, lambda world: True),
-    ("W1D5-Replay", "W1D5-Boss", IMPRINT_RULES["Imprint Ryoji Bad"], lambda world: world.options.imprint_keywords),
-    ("W1D5-Replay", "W1D5-DistractAll", And(IMPRINT_RULES["Imprint Buddy Rapids"], IMPRINT_RULES["13:00 Staff"]),
-     lambda world: world.options.imprint_keywords),
-    ("W1D5-Boss", "W1D6", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 5), lambda world: True),
-    # W1D6
-    ("W1D6", "W1D6-Dogenzaka", None, lambda world: True),
-    ("W1D6-Dogenzaka", "W1D6-104", None, lambda world: True),
-    ("W1D6-104", "W1D6-Scramble", None, lambda world: True),
-    ("W1D6-Scramble", "W1D6-TOWER", None, lambda world: True),
-    ("W1D6-Scramble", "W1D6-Center", None, lambda world: True),
-    ("W1D6-TOWER", "W1D6-Spain", None, lambda world: True),
-    ("W1D6-Spain", "W1D6-THH", None, lambda world: True),
-    ("W1D6-THH", "W1D6-Udagawa", None, lambda world: True),
-    ("W1D6-Udagawa", "W1D7", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 6), lambda world: True),
-]
 # ---Generated Data Start
 
 
@@ -219,6 +150,74 @@ VIP_REGIONS: list[str] = [
     "Brand Tigre PUNKS",
     "Brand Top o' Topo",
     "Brand garagara",
+]
+
+DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
+    # W1D0
+    ("W1D0", "W1D1", None, lambda world: True),
+    # W1D1
+    ("W1D1", "W1D1-Scramble", None, lambda world: True),
+    ("W1D1-Scramble", "W1D1-Hikarie", None, lambda world: True),
+    ("W1D1-Hikarie", "W1D2", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 1), lambda world: True),
+    # W1D2
+    ("W1D2", "W1D2-Scramble", None, lambda world: True),
+    ("W1D2-Scramble", "W1D2-104", None, lambda world: True),
+    ("W1D2-104", "W1D2-Dogenzaka", Has("Midaregami"), lambda world: world.options.noise_drops),
+    ("W1D2-Dogenzaka", "W1D2-O-EAST", None, lambda world: True),
+    ("W1D2-O-EAST", "W1D2-Boss", None, lambda world: True),
+    ("W1D2-Boss", "W1D3", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 2), lambda world: True),
+    # W1D3
+    ("W1D3", "W1D3-Scramble I", None, lambda world: True),
+    ("W1D3-Scramble I", "W1D3-104", None, lambda world: True),
+    ("W1D3-104", "W1D3-Scramble II", None, lambda world: True),
+    ("W1D3-Scramble II", "W1D3-Center", HasGroup(NEOTwewyItemGroup.JOLI_BECOT_THREADS.value),
+     lambda world: world.options.shops),
+    ("W1D3-Center", "W1D3-THH", None, lambda world: True),
+    ("W1D3-THH", "W1D3-Scramble 10:50", None, lambda world: True),
+    ("W1D3-Scramble 10:50", "W1D3-Clear", None, lambda world: True),
+    ("W1D3-Clear", "W1D4", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 3), lambda world: True),
+    # W1D4
+    ("W1D4", "W1D4-THH", None, lambda world: True),
+    ("W1D4-THH", "W1D4-Center", None, lambda world: True),
+    ("W1D4-Center", "W1D4-Scramble", None, lambda world: True),
+    ("W1D4-Scramble", "W1D4-104", None, lambda world: True),
+    ("W1D4-Scramble", "W1D4-Hikarie", None, lambda world: True),
+    ("W1D4-Scramble", "W1D4-TOWER", None, lambda world: True),
+    ("W1D4-104", "W1D4-Dogenzaka", None, lambda world: True),
+    ("W1D4-104", "W1D4-O-EAST", None, lambda world: True),
+    ("W1D4-TOWER", "W1D5", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 4), lambda world: True),
+    # W1D5
+    ("W1D5", "W1D5-THH", None, lambda world: True),
+    ("W1D5-THH", "W1D5-Center I", None, lambda world: True),
+    ("W1D5-Center I", "W1D5-Spain I", IMPRINT_RULES["Imprint Ryoji Good"],
+     lambda world: world.options.imprint_keywords),
+    ("W1D5-Spain I", "W1D5-TOWER", None, lambda world: True),
+    ("W1D5-TOWER", "W1D5-Scramble", IMPRINT_RULES["Shut Guy Up"], lambda world: world.options.imprint_keywords),
+    ("W1D5-Scramble", "W1D5-Fangirl", IMPRINT_RULES["Fangirl in Crisis"], lambda world: world.options.imprint_keywords),
+    ("W1D5-Scramble", "W1D5-Hikarie", None, lambda world: True),
+    ("W1D5-Scramble", "W1D5-104", None, lambda world: True),
+    ("W1D5-104", "W1D5-Dogenzaka", None, lambda world: True),
+    ("W1D5-Dogenzaka", "W1D5-DonQuest", Has(NEOTwewyEventItem.DON_QUEST_W1D4.value), lambda world: True),
+    ("W1D5-104", "W1D5-O-EAST", None, lambda world: True),
+    ("W1D5-Scramble", "W1D5-Center II", None, lambda world: True),
+    ("W1D5-Center II", "W1D5-Spain II", None, lambda world: True),
+    ("W1D5-Spain II", "W1D5-Replay", None, lambda world: True),
+    ("W1D5-Replay", "W1D5-Center 15:00", None, lambda world: True),
+    ("W1D5-Center 15:00", "W1D5-Center 11:00", None, lambda world: True),
+    ("W1D5-Replay", "W1D5-TOWER 13:00", None, lambda world: True),
+    ("W1D5-Replay", "W1D5-Spain 12:00", None, lambda world: True),
+    ("W1D5-Replay", "W1D5-Boss", IMPRINT_RULES["Imprint Ryoji Bad"], lambda world: world.options.imprint_keywords),
+    ("W1D5-Boss", "W1D6", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 5), lambda world: True),
+    # W1D6
+    ("W1D6", "W1D6-Dogenzaka", None, lambda world: True),
+    ("W1D6-Dogenzaka", "W1D6-104", None, lambda world: True),
+    ("W1D6-104", "W1D6-Scramble", None, lambda world: True),
+    ("W1D6-Scramble", "W1D6-TOWER", None, lambda world: True),
+    ("W1D6-Scramble", "W1D6-Center", None, lambda world: True),
+    ("W1D6-TOWER", "W1D6-Spain", None, lambda world: True),
+    ("W1D6-Spain", "W1D6-THH", None, lambda world: True),
+    ("W1D6-THH", "W1D6-Udagawa", None, lambda world: True),
+    ("W1D6-Udagawa", "W1D7", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 6), lambda world: True),
 ]
 
 NOISE_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
@@ -543,4 +542,4 @@ DON_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
 REGION_NAMES: list[str] = DAY_REGIONS + NOISE_REGIONS + VIP_REGIONS + SHOP_REGIONS
 REGION_ENTRANCES: list[tuple[str, str, Rule | None, Callable[
     [
-        NEOTwewyWorld], bool | Toggle]]] = DAY_REGION_ENTRANCES + NOISE_ENTRANCES + SHOP_ENTRANCES + VIP_ENTRANCES + DON_ENTRANCES
+        NEOTwewyWorld], bool | Toggle]]] = DAY_ENTRANCES + NOISE_ENTRANCES + SHOP_ENTRANCES + VIP_ENTRANCES + DON_ENTRANCES
