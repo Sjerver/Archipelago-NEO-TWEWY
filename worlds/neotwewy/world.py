@@ -59,7 +59,7 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         options_dict = self.options.as_dict("prevent_out_of_logic", "min_drop_rate", "dlc_options",
                                             "soundsurf", "sns", "shops", "cutscene_skip_speed", "shop_hints",
-                                            "skill_hints", "scramble_points")
+                                            "skill_hints", "scramble_points", "imprint_keywords", "noise_drops")
         options_dict["fp_costs"] = self.new_fp_costs
 
         if self.options.secret_report_hints:
@@ -85,13 +85,6 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
             if item_in_pool and item_in_pool.classification.value % 2 == 1:
                 pin_classification[item] = item_in_pool.classification.value
         options_dict["pin_classification"] = pin_classification
-
-        # Entrance rules for thinking menu
-        entrance_rules = {}
-        for location, rule in self.entrance_rules.items():
-            entrance_rules[location] = rule.to_dict()
-            # print(entrance_rules[location])
-        options_dict["entrance_rules"] = entrance_rules
         return {"options": options_dict}
 
     def interpret_slot_data(self, slot_data: dict[str, Any]) -> None:
