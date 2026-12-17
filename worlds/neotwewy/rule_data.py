@@ -36,6 +36,12 @@ EXCHANGE_RULES: dict[int, Rule] = {
 }
 
 LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
+    # NEOTwewyLocationType.ScenarioReward
+    'W1D5 - Distract all Societists': [NEOTwewyRule(
+        Or(HasAll('[Important]', '[Attitude]'), HasAll('[Important]', '[Time]'), HasAll('[Appropriate]', '[Time]'),
+           HasAll('[Bad]', '[Time]')), lambda world: world.options.imprint_keywords), NEOTwewyRule(
+        Or(HasAll('[Shibuya River]', '[Go up]'), HasAll('[TOWER RECORDS]', '[Tell fortune]')),
+        lambda world: world.options.imprint_keywords)],
     # NEOTwewyLocationType.Shop
     '[Shop] Cyco Records (CD) Track 38 (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
     '[Shop] Cyco Records (CD) Track 45 (W1D3)': [NEOTwewyRule(CanReachRegion('W1D3'))],
@@ -482,24 +488,24 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
 }
 
 # --- Generated Rules End
-LOCATION_RULES_EXTENSION: dict[str, list[NEOTwewyRule]] = {
-    'W1D5 - Distract all Societists': [
-        NEOTwewyRule(
-            And(Or(
-                HasAll("[Important]", "[Attitude]"),
-                HasAll("[Important]", "[Time]"),
-                HasAll("[Appropriate]", "[Time]"),
-                HasAll("[Bad]", "[Time]")),
-                Or(HasAll("[Shibuya River]", "[Go up]"),
-                   HasAll("[TOWER RECORDS]", "[Tell fortune]")
-                   )
-            ), lambda world: world.options.imprint_keywords
-        )
-    ],
-}
-
-for location, rules in LOCATION_RULES_EXTENSION.items():
-    if location in LOCATION_RULES:
-        LOCATION_RULES[location].extend(rules)
-    else:
-        LOCATION_RULES[location] = rules
+# LOCATION_RULES_EXTENSION: dict[str, list[NEOTwewyRule]] = {
+#     'W1D5 - Distract all Societists': [
+#         NEOTwewyRule(
+#             And(Or(
+#                 HasAll("[Important]", "[Attitude]"),
+#                 HasAll("[Important]", "[Time]"),
+#                 HasAll("[Appropriate]", "[Time]"),
+#                 HasAll("[Bad]", "[Time]")),
+#                 Or(HasAll("[Shibuya River]", "[Go up]"),
+#                    HasAll("[TOWER RECORDS]", "[Tell fortune]")
+#                    )
+#             ), lambda world: world.options.imprint_keywords
+#         )
+#     ],
+# }
+#
+# for location, rules in LOCATION_RULES_EXTENSION.items():
+#     if location in LOCATION_RULES:
+#         LOCATION_RULES[location].extend(rules)
+#     else:
+#         LOCATION_RULES[location] = rules
