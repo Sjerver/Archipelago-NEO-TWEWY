@@ -51,6 +51,32 @@ class TestDefault(NEOTwewyTestBase):
             self.assertTrue(vip_location.can_reach(self.multiworld.state))
             self.assertTrue(self.world.get_location("[VIP] garagara Level 2").can_reach(self.multiworld.state))
 
+    def test_all_brand_wear(self):
+        with self.subTest("Test location that requires to wear all slots of one brand"):
+            loc = 'W1D7 - TOWER RECORDS/Spain Hill'
+
+            self.assertFalse(self.can_reach_location(loc))
+
+            # Reach W1D7
+            self.collect_by_name("Secret Report No. 1")
+            self.collect_by_name("Secret Report No. 2")
+            self.collect_by_name("Secret Report No. 3")
+            self.collect_by_name("Secret Report No. 4")
+            self.collect_by_name("Secret Report No. 5")
+            self.collect_by_name("Secret Report No. 6")
+            self.assertFalse(self.can_reach_location(loc))
+            self.collect_by_name("Shredded Jeans")
+            self.assertFalse(self.can_reach_location(loc))
+
+            # Collect garagara threads
+            self.collect_by_name("Bohemian Sandals")
+            self.collect_by_name("Oversized Beanie")
+            self.collect_by_name("Bohemian T-Shirt")
+            self.collect_by_name("Bohemian Pants")
+            self.collect_by_name("Hippie Shoulder Bag")
+            self.assertTrue(self.can_reach_region("W1D7-Spain"))
+            self.assertTrue(self.can_reach_location(loc))
+
 
 class TestShopRegions(NEOTwewyTestBase):
     options = {"shops": True, "imprint_keywords": True}

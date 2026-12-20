@@ -4,8 +4,11 @@ from typing import Callable, TYPE_CHECKING
 
 from Options import Toggle
 from rule_builder.rules import And, CanReachRegion, Has, HasGroup, Rule, Or, HasAll
+from .custom_rules.can_equip_elemental_pin import CanEquipElementalPin
+from .custom_rules.full_equip_brand import AllSlotsBrand
 from .custom_rules.has_count_value import HasCountValue
 from .custom_rules.reach_min_drop_rate import ReachedMinimumDropRate
+from .item_data import NEOTwewyItemGroup
 from .location_data import NEOTwewyEventItem
 
 if TYPE_CHECKING:
@@ -33,6 +36,7 @@ EXCHANGE_RULES: dict[int, Rule] = {
     15: HasCountValue("Rare Metal", 3),
     4: And(HasCountValue("Rare Metal", 6), HasCountValue("Tektite", 2)),
     18: And(HasCountValue("Rare Metal", 9), HasCountValue("Tektite", 4), HasCountValue("Axion", 1)),
+    23: And(HasCountValue("Tektite", 9), HasCountValue("Axion", 4)),
 }
 
 LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
@@ -42,12 +46,18 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
            HasAll('[Bad]', '[Time]')), lambda world: world.options.imprint_keywords), NEOTwewyRule(
         Or(HasAll('[Shibuya River]', '[Go up]'), HasAll('[TOWER RECORDS]', '[Tell fortune]')),
         lambda world: world.options.imprint_keywords)],
+    'W1D7 - TOWER RECORDS/Spain Hill': [NEOTwewyRule(AllSlotsBrand('garagara'), lambda world: world.options.shops)],
+    'W1D7 - 104/O-EAST': [
+        NEOTwewyRule(HasGroup(NEOTwewyItemGroup.TOP_O_TOP_O_THREADS.value), lambda world: world.options.shops)],
     # NEOTwewyLocationType.Shop
     '[Shop] Cyco Records (CD) Track 38 (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
+    '[Shop] Cyco Records (CD) Track 36 (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Cyco Records (CD) Track 45 (W1D3)': [NEOTwewyRule(CanReachRegion('W1D3'))],
     '[Shop] Cyco Records (CD) Track 40 (W1D6)': [NEOTwewyRule(CanReachRegion('W1D6'))],
     '[Shop] Cyco Records (CD) Track 49 (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
     '[Shop] Cyco Records (CD) Track 37 (W1D6)': [NEOTwewyRule(CanReachRegion('W1D6'))],
+    '[Shop] Cyco Records (CD) Track 39 (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
+    '[Shop] Cyco Records (CD) Track 33 (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Cyco Records (CD) Track 32 (W1D5)': [NEOTwewyRule(CanReachRegion('W1D5'))],
     '[Shop] Cyco Records (CD) Track 35 (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
     '[Shop] TOWER RECORDS SHIBUYA (CD) Track 11 (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
@@ -102,6 +112,7 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Shop] Taiseido Becoming a Regular (W1D5)': [NEOTwewyRule(CanReachRegion('W1D5'))],
     '[Shop] Taiseido Dining Out (W1D5)': [NEOTwewyRule(CanReachRegion('W1D5'))],
     '[Shop] Taiseido Favorite Foods (W1D5)': [NEOTwewyRule(CanReachRegion('W1D5'))],
+    '[Shop] Taiseido Udagawa Graffiti Wall (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Taiseido Scramble Slams (W1D6)': [NEOTwewyRule(CanReachRegion('W1D6'))],
     '[Shop] Taiseido Mental Notes (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
     '[Shop] Taiseido Social Network Skills (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
@@ -162,6 +173,7 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Shop] garagara Bohemian Sandals (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] garagara Hippie Shoulder Bag (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] garagara Chain Is Gonna Come (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
+    '[Shop] garagara Out of Your Mine (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] NATURAL PUPPY Straw Hat (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] NATURAL PUPPY Cute Camisole (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] NATURAL PUPPY Dandy Dress Shirt (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
@@ -173,6 +185,7 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
                                                             NEOTwewyRule(EXCHANGE_RULES[5])],
     '[Shop] NATURAL PUPPY Glitter Beam (W1D6) (Trade)': [NEOTwewyRule(CanReachRegion('W1D6')),
                                                          NEOTwewyRule(EXCHANGE_RULES[4])],
+    '[Shop] NATURAL PUPPY Icky Beam (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Joli becot PARCO Branch Denim Jacket (W1D4)': [NEOTwewyRule(CanReachRegion('W1D4'))],
     '[Shop] Joli becot PARCO Branch Shredded Jeans (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] Joli becot PARCO Branch Sparkling Sandals (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
@@ -191,22 +204,28 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Shop] ConyxCony Blizzard Bunny (W1D6)': [NEOTwewyRule(CanReachRegion('W1D6'))],
     '[Shop] Tigre PUNKS Studded Tiger Cap (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] Tigre PUNKS Biker Jacket (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] Tigre PUNKS Red Biker Vest (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Tigre PUNKS White Linen Shirt (W1D5) (VIP 2)': [NEOTwewyRule(CanReachRegion('W1D5')),
                                                             NEOTwewyRule(Has('Progressive VIP Tigre PUNKS', 2))],
     '[Shop] Tigre PUNKS Bondage Pants (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] Tigre PUNKS Studded Boots (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] Tigre PUNKS White Creepers (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Tigre PUNKS Spiked Wristband (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] Tigre PUNKS Mini Shoulder Bag (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] Tigre PUNKS Grin Reaper (W1D2)': [NEOTwewyRule(CanReachRegion('W1D2'))],
     '[Shop] RyuGu Raven Blossom (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] RyuGu Sakura on Straw (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] RyuGu Black-Scarlet Blossom (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] RyuGu Lapis Chrysanthemum (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] RyuGu Violet-Ebony Foxglove (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] RyuGu Maiden Blossom (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] RyuGu Flaming Blossom (W1D5) (VIP 2)': [NEOTwewyRule(CanReachRegion('W1D5')),
                                                     NEOTwewyRule(Has('Progressive VIP RyuGu', 2))],
     '[Shop] TOKYU HANDS 2F Dazzling Denim Cap (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] TOKYU HANDS 2F Flat-Brim Snapback (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] TOKYU HANDS 2F Baseball Cap (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] TOKYU HANDS 2F Beret (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    '[Shop] TOKYU HANDS 2F Cornflower Hemp (W1D7)': [NEOTwewyRule(CanReachRegion('W1D7'))],
     '[Shop] TOKYU HANDS 1F Shockwave (W1D3)': [NEOTwewyRule(CanReachRegion('W1D3'))],
     '[Shop] TOKYU HANDS 1F Force Rounds (W1D3)': [NEOTwewyRule(CanReachRegion('W1D3'))],
     '[Shop] TOKYU HANDS 1F Firestorm (W1D3)': [NEOTwewyRule(CanReachRegion('W1D3'))],
@@ -216,6 +235,11 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Shop] TOKYU HANDS 1F Joli becot (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] TOKYU HANDS 3F Rare Metal (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
     '[Shop] TOKYU HANDS 3F Tektite (W1D1)': [NEOTwewyRule(CanReachRegion('W1D1'))],
+    "[Shop] Trader Ryoji's Thanks Very Mochi! (W1D7) (Trade)": [NEOTwewyRule(CanReachRegion('W1D7')),
+                                                                NEOTwewyRule(EXCHANGE_RULES[23])],
+    "[Shop] Trader Ryoji's Shockwave (W1D3)": [NEOTwewyRule(CanReachRegion('W1D3'))],
+    "[Shop] Trader Ryoji's Force Rounds (W1D3)": [NEOTwewyRule(CanReachRegion('W1D3'))],
+    "[Shop] Trader Ryoji's Joli becot (W1D3)": [NEOTwewyRule(CanReachRegion('W1D3'))],
     # NEOTwewyLocationType.NoiseDrop
     '[Noise] Dixiefrog EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
                                     NEOTwewyRule(ReachedMinimumDropRate(0.3, True, False, ''),
@@ -225,6 +249,14 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Noise] Dixiefrog HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
                                     NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''),
                                                  lambda world: world.options.noise_drops)],
+    '[Noise] Bigbanfrog EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
+                                     NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''),
+                                                  lambda world: world.options.noise_drops)],
+    '[Noise] Bigbanfrog NORMAL Drop': [
+        NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''), lambda world: world.options.noise_drops)],
+    '[Noise] Bigbanfrog HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
+                                     NEOTwewyRule(ReachedMinimumDropRate(0.03, True, False, ''),
+                                                  lambda world: world.options.noise_drops)],
     '[Noise] Decadraven EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
                                      NEOTwewyRule(ReachedMinimumDropRate(0.3, True, False, ''),
                                                   lambda world: world.options.noise_drops)],
@@ -233,6 +265,14 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Noise] Decadraven HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
                                      NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''),
                                                   lambda world: world.options.noise_drops)],
+    '[Noise] Easterraven EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
+                                      NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''),
+                                                   lambda world: world.options.noise_drops)],
+    '[Noise] Easterraven NORMAL Drop': [
+        NEOTwewyRule(ReachedMinimumDropRate(0.1, True, False, ''), lambda world: world.options.noise_drops)],
+    '[Noise] Easterraven HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
+                                      NEOTwewyRule(ReachedMinimumDropRate(0.03, True, False, ''),
+                                                   lambda world: world.options.noise_drops)],
     '[Noise] Mosh Grizzly EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
                                        NEOTwewyRule(ReachedMinimumDropRate(0.4, True, False, ''),
                                                     lambda world: world.options.noise_drops)],
@@ -359,6 +399,14 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Noise] Go-go Beringei HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
                                          NEOTwewyRule(ReachedMinimumDropRate(0.4, True, True, ''),
                                                       lambda world: world.options.noise_drops)],
+    '[Noise] Susukichi EASY Drop': [NEOTwewyRule(Has("EASY Difficulty")),
+                                    NEOTwewyRule(ReachedMinimumDropRate(0.2, True, True, ''),
+                                                 lambda world: world.options.noise_drops)],
+    '[Noise] Susukichi NORMAL Drop': [
+        NEOTwewyRule(ReachedMinimumDropRate(0.15, True, True, ''), lambda world: world.options.noise_drops)],
+    '[Noise] Susukichi HARD Drop': [NEOTwewyRule(Has("HARD Difficulty")),
+                                    NEOTwewyRule(ReachedMinimumDropRate(0.15, True, True, ''),
+                                                 lambda world: world.options.noise_drops)],
     # NEOTwewyLocationType.Skill
     '[Skill] Rindo Kanade': [NEOTwewyRule(Has('SNS Node: Rindo Kanade'))],
     "[Skill] Tosai 'Fret' Furesawa": [NEOTwewyRule(Has("SNS Node: Tosai 'Fret' Furesawa"))],
@@ -375,6 +423,7 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
                               NEOTwewyRule(Has('SNS Node: Sho Minamimoto'))],
     '[Skill] Katsuhiko Tanimaru': [NEOTwewyRule(Has('SNS Node: Katsuhiko Tanimaru')),
                                    NEOTwewyRule(Has('SNS Node: Nagi Usui'))],
+    '[Skill] Reaper': [NEOTwewyRule(Has('SNS Node: Reaper')), NEOTwewyRule(Has('SNS Node: Sho Minamimoto'))],
     '[Skill] Yuika Kaga': [NEOTwewyRule(Has('SNS Node: Yuika Kaga')), NEOTwewyRule(Has('SNS Node: Nagi Usui'))],
     '[Skill] Yusei Iseya': [NEOTwewyRule(Has('SNS Node: Yusei Iseya')), NEOTwewyRule(Has('SNS Node: Sho Minamimoto'))],
     '[Skill] Jun Sonobe': [NEOTwewyRule(Has('SNS Node: Jun Sonobe')), NEOTwewyRule(Has('SNS Node: Fuya Kawahara')),
@@ -444,9 +493,12 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
     '[Skill] Rieko Kawahara': [NEOTwewyRule(Has('SNS Node: Rieko Kawahara')), NEOTwewyRule(Has('SNS Node: Kana Inada')),
                                NEOTwewyRule(Has('SNS Node: Yusei Iseya')),
                                NEOTwewyRule(Has('SNS Node: Sho Minamimoto'))],
+    '[Skill] Trader Ryoji': [NEOTwewyRule(Has('SNS Node: Trader Ryoji')), NEOTwewyRule(Has('SNS Node: Reaper')),
+                             NEOTwewyRule(Has('SNS Node: Sho Minamimoto'))],
     # NEOTwewyLocationType.Pig
-    '[Pig] W1D3 - Pig Carol (104 Building)': [NEOTwewyRule(HasGroup('Fire'))],
-    '[Pig] W1D4 - Pig Carol(Tower Records)': [NEOTwewyRule(HasGroup('Stone'))],
+    '[Pig] W1D3 - Pig Carol (104 Building)': [NEOTwewyRule(CanEquipElementalPin('Fire'))],
+    '[Pig] W1D4 - Pig Carol(Tower Records)': [NEOTwewyRule(CanEquipElementalPin('Stone'))],
+    '[Pig] W1D7 - Pig Carol (Spain Hill)': [NEOTwewyRule(CanEquipElementalPin('Electric'))],
     # NEOTwewyLocationType.SocialNode
     '[SNS] Miharu Nakano: Reach VIP Level 3 for Shepherd House': [
         NEOTwewyRule(Has('Progressive VIP Shepherd House', 2))],
@@ -488,24 +540,3 @@ LOCATION_RULES: dict[str, list[NEOTwewyRule]] = {
 }
 
 # --- Generated Rules End
-# LOCATION_RULES_EXTENSION: dict[str, list[NEOTwewyRule]] = {
-#     'W1D5 - Distract all Societists': [
-#         NEOTwewyRule(
-#             And(Or(
-#                 HasAll("[Important]", "[Attitude]"),
-#                 HasAll("[Important]", "[Time]"),
-#                 HasAll("[Appropriate]", "[Time]"),
-#                 HasAll("[Bad]", "[Time]")),
-#                 Or(HasAll("[Shibuya River]", "[Go up]"),
-#                    HasAll("[TOWER RECORDS]", "[Tell fortune]")
-#                    )
-#             ), lambda world: world.options.imprint_keywords
-#         )
-#     ],
-# }
-#
-# for location, rules in LOCATION_RULES_EXTENSION.items():
-#     if location in LOCATION_RULES:
-#         LOCATION_RULES[location].extend(rules)
-#     else:
-#         LOCATION_RULES[location] = rules

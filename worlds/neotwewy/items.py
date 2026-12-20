@@ -44,7 +44,9 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
     item_data = ITEM_DATA[name]
     if (
             # Entrance Progression
-            (name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] and world.options.shops)
+            ((name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] or name in ITEM_GROUPS[
+                NEOTwewyItemGroup.TOP_O_TOP_O_THREADS.value] or name in ITEM_GROUPS[
+                  NEOTwewyItemGroup.GARAGARA_THREADS.value]) and world.options.shops)
             or (name == "Midaregami" and world.options.noise_drops)
             # Location progression
             or (
