@@ -659,7 +659,7 @@ VIP_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
 
 # Specific Regions
 DON_ENTRANCE_REGION = "SPICY CURRY DON"
-DON_ENTRANCE_RULE: Rule = Has(NEOTwewyEventItem.DON_QUEST_W1D4.value) & Has(NEOTwewyEventItem.DON_QUEST_W1D5.value)
+DON_ENTRANCE_RULE: Rule = Has("SNS Node: Yoko Norimoto")
 DON_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool | Toggle]]] = [
     (entry, region, DON_ENTRANCE_RULE, lambda world: True) for entry, region, rule, call in SHOP_ENTRANCES if
     region == DON_ENTRANCE_REGION
