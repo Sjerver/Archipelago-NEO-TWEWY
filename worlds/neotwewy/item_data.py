@@ -43,6 +43,7 @@ class NEOTwewyItemType(Enum):
     Node = 10
     Skill = 20
     Keyword = 70
+    PlayerCharacter = 80
     VIP = 300
     # Add PIN Buttons mostly because of MinamimotoPIN Check can't at base be Y/X
 
@@ -57,6 +58,7 @@ class NEOTwewyItemGroup(StrEnum):
     JOLI_BECOT_THREADS = "Joli Becot Thread"
     TOP_O_TOP_O_THREADS = "Top o' Topo Thread"
     GARAGARA_THREADS = "garagara Thread"
+    PLAYERS = "Additional Player Characters"
 
 
 # ---Item Data Dictionary
@@ -1883,6 +1885,12 @@ ITEM_DATA: dict[str, NEOTwewyItemData] = {
                               "None"),
     "[Numerous]": NEOTwewyItemData(730040, NEOTwewyItemType.Keyword, ItemClassification.filler, [], "Unbranded", 0,
                                    "None"),
+    "Fret": NEOTwewyItemData(400003, NEOTwewyItemType.PlayerCharacter, ItemClassification.progression,
+                             [NEOTwewyItemGroup.PLAYERS], "Unbranded", 0, "None"),
+    "Nagi": NEOTwewyItemData(400004, NEOTwewyItemType.PlayerCharacter, ItemClassification.progression,
+                             [NEOTwewyItemGroup.PLAYERS], "Unbranded", 0, "None"),
+    "Minamimoto": NEOTwewyItemData(400007, NEOTwewyItemType.PlayerCharacter, ItemClassification.progression,
+                                   [NEOTwewyItemGroup.PLAYERS], "Unbranded", 0, "None"),
     "Progressive VIP Unbranded": NEOTwewyItemData(300000, NEOTwewyItemType.VIP, ItemClassification.progression,
                                                   [NEOTwewyItemGroup.VIP], "Unbranded", 0, "None"),
     "Progressive VIP Joli becot": NEOTwewyItemData(300002, NEOTwewyItemType.VIP, ItemClassification.progression,

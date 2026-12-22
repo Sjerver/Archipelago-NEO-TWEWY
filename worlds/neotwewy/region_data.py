@@ -165,14 +165,15 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
     ("W1D1-Scramble", "W1D1-Hikarie", None, lambda world: True),
     ("W1D1-Hikarie", "W1D2", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value), lambda world: True),
     # W1D2
-    ("W1D2", "W1D2-Scramble", None, lambda world: True),
+    ("W1D2", "W1D2-Scramble", HasGroup(NEOTwewyItemGroup.PLAYERS.value), lambda world: world.options.player_characters),
     ("W1D2-Scramble", "W1D2-104", None, lambda world: True),
     ("W1D2-104", "W1D2-Dogenzaka", Has('Midaregami'), lambda world: world.options.noise_drops),
     ("W1D2-Dogenzaka", "W1D2-O-EAST", None, lambda world: True),
     ("W1D2-O-EAST", "W1D2-Boss", None, lambda world: True),
     ("W1D2-Boss", "W1D3", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 2), lambda world: True),
     # W1D3
-    ("W1D3", "W1D3-Scramble I", None, lambda world: True),
+    ("W1D3", "W1D3-Scramble I", HasGroup(NEOTwewyItemGroup.PLAYERS.value),
+     lambda world: world.options.player_characters),
     ("W1D3-Scramble I", "W1D3-104", None, lambda world: True),
     ("W1D3-104", "W1D3-Scramble II", None, lambda world: True),
     ("W1D3-Scramble II", "W1D3-Center", HasGroup(NEOTwewyItemGroup.JOLI_BECOT_THREADS.value),
@@ -182,7 +183,7 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
     ("W1D3-Scramble 10:50", "W1D3-Clear", None, lambda world: True),
     ("W1D3-Clear", "W1D4", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 3), lambda world: True),
     # W1D4
-    ("W1D4", "W1D4-THH", None, lambda world: True),
+    ("W1D4", "W1D4-THH", HasGroup(NEOTwewyItemGroup.PLAYERS.value, 2), lambda world: world.options.player_characters),
     ("W1D4-THH", "W1D4-Center", None, lambda world: True),
     ("W1D4-Center", "W1D4-Scramble", None, lambda world: True),
     ("W1D4-Scramble", "W1D4-104", None, lambda world: True),
@@ -192,7 +193,7 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
     ("W1D4-104", "W1D4-O-EAST", None, lambda world: True),
     ("W1D4-TOWER", "W1D5", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 4), lambda world: True),
     # W1D5
-    ("W1D5", "W1D5-THH", None, lambda world: True),
+    ("W1D5", "W1D5-THH", HasGroup(NEOTwewyItemGroup.PLAYERS.value, 2), lambda world: world.options.player_characters),
     ("W1D5-THH", "W1D5-Center I", None, lambda world: True),
     ("W1D5-Center I", "W1D5-Spain I", Or(HasAll('[Peace of mind]', '[Protect]'), HasAll('[Best friend]', '[Meet]')),
      lambda world: world.options.imprint_keywords),
@@ -219,7 +220,8 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
      lambda world: world.options.imprint_keywords),
     ("W1D5-Boss", "W1D6", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 5), lambda world: True),
     # W1D6
-    ("W1D6", "W1D6-Dogenzaka", None, lambda world: True),
+    ("W1D6", "W1D6-Dogenzaka", HasGroup(NEOTwewyItemGroup.PLAYERS.value, 3),
+     lambda world: world.options.player_characters),
     ("W1D6-Dogenzaka", "W1D6-104", None, lambda world: True),
     ("W1D6-104", "W1D6-Scramble", None, lambda world: True),
     ("W1D6-Scramble", "W1D6-TOWER", None, lambda world: True),
@@ -229,7 +231,7 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
     ("W1D6-THH", "W1D6-Udagawa", None, lambda world: True),
     ("W1D6-Udagawa", "W1D7", HasGroup(NEOTwewyItemGroup.SECRET_REPORT.value, 6), lambda world: True),
     # W1D7
-    ("W1D7", "W1D7-TOWER", None, lambda world: True),
+    ("W1D7", "W1D7-TOWER", HasGroup(NEOTwewyItemGroup.PLAYERS.value, 3), lambda world: world.options.player_characters),
     ("W1D7-TOWER", "W1D7-Scramble", None, lambda world: True),
     ("W1D7-TOWER", "W1D7-Spain", AllSlotsBrand('garagara'), lambda world: world.options.shops),
     ("W1D7-Scramble", "W1D7-Center", None, lambda world: True),

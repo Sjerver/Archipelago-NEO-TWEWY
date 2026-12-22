@@ -1,5 +1,5 @@
 from worlds.neotwewy.item_data import ITEM_DATA
-from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType
+from worlds.neotwewy.location_data import LOCATION_DATA, NEOTwewyLocationType, LOCATION_INCLUSION
 from worlds.neotwewy.rule_data import LOCATION_RULES
 from worlds.neotwewy.test.bases import NEOTwewyTestBase
 
@@ -43,6 +43,12 @@ class TestDefault(NEOTwewyTestBase):
                     self.assertRaises(KeyError, self.world.get_location, location_name)
                 elif location_data.location_type == NEOTwewyLocationType.ImprintKeyword:
                     self.assertRaises(KeyError, self.world.get_location, location_name)
+
+    def test_all_location_types_have_inclusion_criteria(self):
+        with self.subTest("Test that every location type has a inclusion criteria"):
+            for location_type in NEOTwewyLocationType:
+                self.assertIn(location_type, LOCATION_INCLUSION)
+
 
 
 class NameTests(NEOTwewyTestBase):

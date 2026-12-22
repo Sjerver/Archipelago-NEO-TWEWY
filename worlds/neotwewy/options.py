@@ -5,15 +5,6 @@ from dataclasses import dataclass
 from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle
 
 
-class MinamimotoStartingPin(Toggle):
-    """
-    Includes additional copy of Minamimoto's Starting Pin in the location pool.
-    Adds 1 additional location.
-    """
-
-    display_name = "Randomize Minamimoto's Starting Pin"
-
-
 class IncludeShops(Toggle):
     """
     Includes shop item as locations.
@@ -185,6 +176,18 @@ class ScramblePoints(Range):
     default = 15
 
 
+class PlayerCharacters(Toggle):
+    """
+    Randomizes player characters.
+    Minamimoto leaving the party is treated as an additional location, but he will not be able to leave the party.
+
+    Logic assumes the following:
+    - A day is in logic once you have as many characters as you usually would -1
+    - A Scramble Slam day is in logic once you have as many characters as you usually would
+    """
+    display_name = "Randomize Player Characters"
+
+
 class CutsceneSkipSpeed(Range):
     """
     The speed multiplier applied to cutscenes and overworld dialog.
@@ -224,7 +227,6 @@ class SecretReportHints(Toggle):
 
 @dataclass
 class NEOTwewyOptions(PerGameCommonOptions):
-    minamimoto_pin: MinamimotoStartingPin
     shops: IncludeShops
     dive: Dive
     noise_drops: NoiseDrops
@@ -244,12 +246,13 @@ class NEOTwewyOptions(PerGameCommonOptions):
     imprint_keywords: ImprintKeywords
     scramble_slam: ScrambleSlam
     scramble_points: ScramblePoints
+    player_characters: PlayerCharacters
 
 
 option_groups = [
     OptionGroup(
         "General Gameplay Options",
-        [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords]
+        [IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords, PlayerCharacters]
     ),
     OptionGroup(
         "Noise Options", [NoiseDrops, MinimumDropRateForLogic, DeprioritizeNonChainable, PreventOutOfLogicDrops]

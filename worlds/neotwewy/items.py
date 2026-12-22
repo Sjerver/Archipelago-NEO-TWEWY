@@ -78,6 +78,9 @@ def create_all_items(world: NEOTwewyWorld) -> None:
         ):
             # DLC can be included without its "original item"
             continue
+        # Empty Item is skipped
+        if location_data.og_item == "":
+            continue
         # These items can be in item pool
         item_pool.append(world.create_item(location_data.og_item))
 

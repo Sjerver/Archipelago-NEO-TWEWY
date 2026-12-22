@@ -21,6 +21,7 @@ class NEOTwewyLocationType(Enum):
     SocialNode = 7
     ImprintKeyword = 8
     ScrambleSlam = 9
+    PlayerCharacter = 10
     VIP = 300
 
 
@@ -1312,11 +1313,20 @@ SCRAMBLE_SLAM: dict[str, NEOTwewyLocationData] = {
                                                                           fp_cost=30000),
 }
 
+PLAYER_CHARACTERS: dict[str, NEOTwewyLocationData] = {
+    "[Player] Fret Joins": NEOTwewyLocationData(801003, "Fret", "W1D0", NEOTwewyLocationType.PlayerCharacter),
+    "[Player] Nagi Joins": NEOTwewyLocationData(801004, "Nagi", "W1D4", NEOTwewyLocationType.PlayerCharacter),
+    "[Player] Minamimoto Joins": NEOTwewyLocationData(801007, "Minamimoto", "W1D1-Scramble",
+                                                      NEOTwewyLocationType.PlayerCharacter),
+    "[Player] Minamimoto Leaves": NEOTwewyLocationData(801017, "", "W1D7-Underpass",
+                                                       NEOTwewyLocationType.PlayerCharacter),
+}
+
 # ---Combined data
 
 LOCATION_DATA: dict[str, NEOTwewyLocationData] = (
         SCENARIO_REWARDS | SHOP_GOODS | DIVE_DATA | ENEMY_DROPS | PIG_DATA | DLC_DATA | SOCIAL_NODE_DATA | VIP_DATA |
-        SKILL_DATA | KEYWORD_DATA | SCRAMBLE_SLAM
+        SKILL_DATA | KEYWORD_DATA | SCRAMBLE_SLAM | PLAYER_CHARACTERS
 )
 
 PROGRESSIVE_ELEMENTS: list[str] = [element for data in LOCATION_DATA.values() for element in data.elements]
@@ -1337,4 +1347,5 @@ LOCATION_INCLUSION: dict[NEOTwewyLocationType, Callable[[NEOTwewyWorld], bool | 
     NEOTwewyLocationType.VIP: lambda world: True,
     NEOTwewyLocationType.ImprintKeyword: lambda world: world.options.imprint_keywords,
     NEOTwewyLocationType.ScrambleSlam: lambda world: world.options.scramble_slam,
+    NEOTwewyLocationType.PlayerCharacter: lambda world: world.options.player_characters,
 }
