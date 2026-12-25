@@ -50,7 +50,6 @@ class TestDefault(NEOTwewyTestBase):
                 self.assertIn(location_type, LOCATION_INCLUSION)
 
 
-
 class NameTests(NEOTwewyTestBase):
     def test_all_item_names_are_ascii(self) -> None:
         with self.subTest("Test that no item name contains a non ASCII character"):

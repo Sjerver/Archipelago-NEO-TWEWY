@@ -51,8 +51,8 @@ def set_all_location_rules(world: NEOTwewyWorld) -> None:
 
     # iterate world.get_locations() and check against rule dicts
     for world_location in world.get_locations():
-        if world_location.is_event:
-            continue
+        # if world_location.is_event:
+        #     continue
         if world_location.name in LOCATION_RULES:
             rules = LOCATION_RULES[world_location.name]
             for neo_rule in rules:
@@ -133,8 +133,11 @@ def set_skill_fp_rules(world: NEOTwewyWorld) -> dict[Location, Rule]:
         elif world.options.fp_cost.value == world.options.fp_cost.option_randomize:
             # UT Logic for skill rules
             if getattr(world.multiworld, "generation_is_fake", False) and "fp_costs" in world.slot_data_UT:
-                # print(world.slot_data_UT)
-                fp_cost = world.slot_data_UT["fp_costs"][location.address]
+                if location.is_event:
+                    address = LOCATION_DATA[location.name].id
+                else:
+                    address = location.address
+                fp_cost = world.slot_data_UT["fp_costs"][address]
             else:
                 fp_cost = fp_random[index]
             fp_rule = HasFP(fp_cost)

@@ -32,6 +32,13 @@ def create_regular_locations(world: NEOTwewyWorld) -> None:
 
         if not LOCATION_INCLUSION[location_data.location_type](world) and not lock:
             continue
+        if lock and not LOCATION_INCLUSION[location_data.location_type](world):
+            # items.create_item_in_locked_location(world, location_data.og_item, location)
+            world_region = world.get_region(location_data.region)
+            world_region.add_event(location, location_data.og_item, location_type=NEOTwewyLocation,
+                                   item_type=items.NEOTwewyItem)
+            continue
+
         # Add the location
         world.get_region(location_data.region).add_locations(
             get_location_names_with_ids([location]), NEOTwewyLocation
@@ -45,9 +52,6 @@ def create_regular_locations(world: NEOTwewyWorld) -> None:
         ) or (
                 location_data.location_type == NEOTwewyLocationType.ScrambleSlam and world.options.scramble_points * location_data.fp_cost > 25_000):
             world.get_location(location).progress_type = LocationProgressType.EXCLUDED
-
-        if lock and not LOCATION_INCLUSION[location_data.location_type](world):
-            items.create_item_in_locked_location(world, location_data.og_item, location)
 
 
 def create_events(world: NEOTwewyWorld) -> None:
