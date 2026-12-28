@@ -205,3 +205,5 @@ Thumbs.db
 /fuzz.py
 /fuzz_output/
 /hooks/
+/data/manual.png
+/manual_client.ini
