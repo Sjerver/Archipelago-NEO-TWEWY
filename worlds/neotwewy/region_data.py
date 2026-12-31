@@ -6,7 +6,6 @@ from Options import Toggle
 from rule_builder.rules import Rule, HasGroup, Has, HasAll, Or
 from worlds.neotwewy.item_data import NEOTwewyItemGroup
 from .custom_rules.full_equip_brand import AllSlotsBrand
-from .location_data import NEOTwewyEventItem
 
 if TYPE_CHECKING:
     from .world import NEOTwewyWorld
@@ -207,7 +206,7 @@ DAY_ENTRANCES: list[tuple[str, str, Rule | None, Callable[[NEOTwewyWorld], bool 
     ("W1D5-Scramble", "W1D5-Hikarie", None, lambda world: True),
     ("W1D5-Scramble", "W1D5-104", None, lambda world: True),
     ("W1D5-104", "W1D5-Dogenzaka", None, lambda world: True),
-    ("W1D5-Dogenzaka", "W1D5-DonQuest", Has(NEOTwewyEventItem.DON_QUEST_W1D4.value), lambda world: True),
+    ("W1D5-Dogenzaka", "W1D5-DonQuest", Has('SNS Node: Kohei Toyohashi'), lambda world: True),
     ("W1D5-104", "W1D5-O-EAST", None, lambda world: True),
     ("W1D5-Scramble", "W1D5-Center II", None, lambda world: True),
     ("W1D5-Center II", "W1D5-Spain II", None, lambda world: True),

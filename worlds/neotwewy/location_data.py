@@ -48,27 +48,15 @@ class NEOTwewyLocationData(NamedTuple):
 
 class NEOTwewyEventItem(Enum):
     VICTORY = "Victory"
-    DON_QUEST_W1D4 = "Completed Don Curryone on W1D4"
-    PRINCE_QUEST_W1D4 = "Completed The Prince's Predicament on W1D4"
-    DON_QUEST_W1D5 = "Completed Don You Forget About Me on W1D5"
     SCRAMBLE_SLAM_CHAIN = "Can chain enemies on W1D6"
 
 
 EVENTS: list[tuple[str, str, str]] = [
     # Quest Events
     ("W2D1", "Reached Week 2 Day 1", NEOTwewyEventItem.VICTORY.value),  # Victory Event
-    ("W1D4-Dogenzaka", "Don Curryone", NEOTwewyEventItem.DON_QUEST_W1D4.value),
-    ("W1D4-THH", "The Prince's Predicament", NEOTwewyEventItem.PRINCE_QUEST_W1D4.value),
-    ("W1D5-DonQuest", "Don You Forget About Me", NEOTwewyEventItem.DON_QUEST_W1D5.value),
     # Special Chainable condition events
     ("W1D6", "Scramble Slam I", NEOTwewyEventItem.SCRAMBLE_SLAM_CHAIN.value)
 ]
-# List of Quest that have prerequisite Quests to respect via Events in Logic!
-# 1020 A Prince possessed 	w2d5	    NEOTwewyEventItem.PRINCE_QUEST_W1D4
-# 1040 Don You Forget About Me w1d5	    NEOTwewyEventItem.DON_QUEST_W1D4
-# 1050 "Don Worry, Be Happy" w2d4	    NEOTwewyEventItem.DON_QUEST_W1D5
-# 1070 Love on the Brain w2d7		    Wallet Woes from W2D1
-# 1140 Voice of an Angel W3D2		    A Prince possessed from W2D5
 
 # ---Location Data Dictionaries
 
