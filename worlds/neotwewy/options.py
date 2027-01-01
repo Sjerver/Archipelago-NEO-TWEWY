@@ -5,15 +5,6 @@ from dataclasses import dataclass
 from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle
 
 
-class MinamimotoStartingPin(Toggle):
-    """
-    Includes additional copy of Minamimoto's Starting Pin in the location pool.
-    Adds 1 additional location.
-    """
-
-    display_name = "Randomize Minamimoto's Starting Pin"
-
-
 class IncludeShops(Toggle):
     """
     Includes shop item as locations.
@@ -121,6 +112,11 @@ class Soundsurf(Toggle):
 class SNS(Toggle):
     """
     Adds the unlocking of characters for the social network as locations and items.
+
+    The following logic depends on them:
+    - Follow-up quests require the SNS Node from the previous quest.
+    Example: "Don You Forget About Me" on W1D5 requires  "SNS Node: Kohei Toyohashi".
+    - The restaurant SPICY CURRY DON requires SNS Node: Yoko Norimoto
     """
 
     display_name = "Randomize Social Network Nodes"
@@ -150,6 +146,52 @@ class FPCost(Choice):
     option_randomize = 2
 
     default = option_vanilla
+
+
+class ImprintKeywords(Toggle):
+    """
+    Adds keywords needed for imprinting as items and their unlocks as locations.
+    """
+
+    display_name = "Randomize imprinting keywords"
+
+
+class ScrambleSlam(Toggle):
+    """
+    Randomizes the point rewards for Scramble Slams.
+    """
+
+    display_name = "Randomize Scramble Slam rewards"
+
+
+class ScramblePoints(Range):
+    """
+    Percentage of the original point requirement needed to obtain Scramble Slam rewards.
+    Required points are always rounded to the nearest 100.
+
+    Default value is 15 for 15% which results in the following ranges:
+    W1D6: 60,000 -> 9,000 points required for all rewards
+
+    As high values are impossible to achieve, locations above 25,000 points will never contain an important item.
+    """
+
+    display_name = "Scramble Slam Points Reduction"
+    range_start = 1
+    range_end = 40
+    default = 15
+
+
+class PlayerCharacters(Toggle):
+    """
+    Randomizes player characters.
+    Minamimoto leaving the party is treated as an additional location, but he will not be able to leave the party.
+
+    Logic assumes the following:
+    - A day is in logic once you have as many characters as you usually would -1
+    - A Scramble Slam day is in logic once you have as many characters as you usually would
+    - Bosses and what comes after them are in logic once you have at leat 2 characters
+    """
+    display_name = "Randomize Player Characters"
 
 
 class CutsceneSkipSpeed(Range):
@@ -191,7 +233,6 @@ class SecretReportHints(Toggle):
 
 @dataclass
 class NEOTwewyOptions(PerGameCommonOptions):
-    minamimoto_pin: MinamimotoStartingPin
     shops: IncludeShops
     dive: Dive
     noise_drops: NoiseDrops
@@ -208,17 +249,25 @@ class NEOTwewyOptions(PerGameCommonOptions):
     shop_hints: ShopHint
     skill_hints: SkillHint
     secret_report_hints: SecretReportHints
+    imprint_keywords: ImprintKeywords
+    scramble_slam: ScrambleSlam
+    scramble_points: ScramblePoints
+    player_characters: PlayerCharacters
 
 
 option_groups = [
     OptionGroup(
-        "General Gameplay Options", [MinamimotoStartingPin, IncludeShops, Dive, PigDrops, DLCOptions, SNS]
+        "General Gameplay Options",
+        [IncludeShops, Dive, PigDrops, DLCOptions, ImprintKeywords, PlayerCharacters]
     ),
     OptionGroup(
         "Noise Options", [NoiseDrops, MinimumDropRateForLogic, DeprioritizeNonChainable, PreventOutOfLogicDrops]
     ),
     OptionGroup(
-        "Skill Options", [Skills, FPCost]
+        "Social Network / Skill Options", [SNS, Skills, FPCost]
+    ),
+    OptionGroup(
+        "Scramble Slam Options", [ScrambleSlam, ScramblePoints]
     ),
     OptionGroup(
         "Hint Options", [ShopHint, SkillHint, SecretReportHints]

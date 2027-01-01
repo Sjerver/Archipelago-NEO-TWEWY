@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import random
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
@@ -10,8 +9,7 @@ from .item_data import (
     ITEM_DATA,
     ITEM_GROUPS,
     ITEM_NAME_TO_ID,
-    ITEM_TO_GROUPS,
-    JOLI_BECOT_THREADS, NEOTwewyItemType,
+    ITEM_TO_GROUPS, NEOTwewyItemType, NEOTwewyItemGroup, EXCHANGE_ITEMS,
 )
 from .location_data import LOCATION_DATA, LOCATION_INCLUSION, PROGRESSIVE_ELEMENTS, NEOTwewyLocationType
 
@@ -30,7 +28,7 @@ def get_item_groups(item_to_get: Item) -> list[str] | list[None]:
 def get_random_filler_item_name(world: NEOTwewyWorld) -> str:
     filler_items = [item for item, data in ITEM_DATA.items() if
                     data.item_classification in [ItemClassification.filler, ItemClassification.skip_balancing]]
-    return random.choice(filler_items)
+    return world.random.choice(filler_items)
 
 
 def update_progression(old_classification: ItemClassification) -> ItemClassification:
@@ -45,12 +43,18 @@ def create_item_with_correct_classification(world: NEOTwewyWorld, name: str) -> 
     base_classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     item_data = ITEM_DATA[name]
     if (
-            (name in JOLI_BECOT_THREADS and world.options.shops)
+            # Entrance Progression
+            ((name in ITEM_GROUPS[NEOTwewyItemGroup.JOLI_BECOT_THREADS.value] or name in ITEM_GROUPS[
+                NEOTwewyItemGroup.TOP_O_TOP_O_THREADS.value] or name in ITEM_GROUPS[
+                  NEOTwewyItemGroup.GARAGARA_THREADS.value]) and world.options.shops)
             or (name == "Midaregami" and world.options.noise_drops)
+            # Location progression
             or (
             name in DROP_INCREASING_THREADS and world.options.noise_drops)  # Location access rule is option dependant
             or name in ITEM_GROUPS["FP_ITEM"]
-            or (item_data.element in PROGRESSIVE_ELEMENTS and world.options.pig_drops)
+            or (item_data.element in PROGRESSIVE_ELEMENTS)
+            or (
+            world.options.shops and (name in EXCHANGE_ITEMS or name in ITEM_GROUPS[NEOTwewyItemGroup.RARE_METAL.value]))
     ):
         base_classification = update_progression(base_classification)
 
@@ -74,12 +78,11 @@ def create_all_items(world: NEOTwewyWorld) -> None:
         ):
             # DLC can be included without its "original item"
             continue
+        # Empty Item is skipped
+        if location_data.og_item == "":
+            continue
         # These items can be in item pool
-        if location_data.option == "" or location_data.option is None:
-            item_pool.append(world.create_item(location_data.og_item))
-        else:
-            if getattr(world.options, location_data.option):
-                item_pool.append(world.create_item(location_data.og_item))
+        item_pool.append(world.create_item(location_data.og_item))
 
     # Remove duplicate filler items
     # print(len(item_pool))
@@ -98,7 +101,7 @@ def create_all_items(world: NEOTwewyWorld) -> None:
         else:
             new_item_pool.append(item)
     item_pool = new_item_pool
-    random.shuffle(discarded_items)
+    world.random.shuffle(discarded_items)
     # print(f"Unique filler {len(unique_filler)}")
     # print(len(item_pool))
 
@@ -110,6 +113,7 @@ def create_all_items(world: NEOTwewyWorld) -> None:
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
     needed_number_of_filler_items = number_of_unfilled_locations - number_of_items
 
+    # TODO Use a different create filler here
     new_filler = [world.create_filler(discarded_items) for _ in range(needed_number_of_filler_items)]
     item_pool += new_filler
     world.multiworld.itempool += item_pool

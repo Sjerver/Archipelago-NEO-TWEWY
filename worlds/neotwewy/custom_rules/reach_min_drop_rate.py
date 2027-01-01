@@ -9,69 +9,11 @@ from BaseClasses import CollectionState
 from NetUtils import JSONMessagePart
 from rule_builder.field_resolvers import resolve_field
 from rule_builder.rules import Rule
-from .item_data import DROP_INCREASING_THREADS, ITEM_DATA, ITEM_GROUPS
-from .regions import EXPECTED_LEVEL_PER_REGION
+from worlds.neotwewy.day_level import EXPECTED_LEVEL_PER_DAY
+from worlds.neotwewy.item_data import DROP_INCREASING_THREADS, ITEM_DATA
 
 if TYPE_CHECKING:
-    from .world import NEOTwewyWorld
-
-
-@dataclass()
-class HasFP(Rule["NEOTwewyWorld"], game="NEO: The World Ends with You"):
-    count: int = 1
-    """FP required for this rule to return true"""
-
-    @override
-    def _instantiate(self, world: NEOTwewyWorld) -> Rule.Resolved:
-        count = resolve_field(self.count, world, int)
-        return self.Resolved(count, player=world.player, caching_enabled=True)
-
-    class Resolved(Rule.Resolved):
-        count: int = 1
-
-        @override
-        def _evaluate(self, state: CollectionState) -> bool:
-            fp = (
-                    state.prog_items[self.player]["5 FP"] * 5
-                    + state.prog_items[self.player]["2 FP"] * 2
-                    + state.prog_items[self.player]["FP"]
-            )
-            return fp >= self.count
-
-        @override
-        def item_dependencies(self) -> dict[str, set[int]]:
-            # this function is only required if you have caching enabled
-            required_items = []
-            required_items.extend(ITEM_GROUPS["FP_ITEM"])
-            return {i: {id(self)} for i in required_items}
-
-        @override
-        def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
-            verb = "Missing " if state and not self(state) else "Has "
-            messages: list[JSONMessagePart] = [{"type": "text", "text": verb}]
-
-            if self.count > 1:
-                messages.append({"type": "color", "color": "cyan", "text": str(self.count)})
-                messages.append({"type": "text", "text": "x "})
-            if state:
-                color = "green" if self(state) else "salmon"
-                messages.append({"type": "color", "color": color, "text": "FP"})
-            else:
-                messages.append({"type": "item_name", "flags": 0b001, "text": "FP", "player": self.player})
-            return messages
-
-        @override
-        def explain_str(self, state: CollectionState | None = None) -> str:
-            if state is None:
-                return str(self)
-            prefix = "Has" if self(state) else "Missing"
-            count = f"{self.count}x " if self.count > 1 else ""
-            return f"{prefix} {count} FP"
-
-        @override
-        def __str__(self) -> str:
-            count = f"{self.count}x " if self.count > 1 else ""
-            return f"Has {count} FP"
+    from worlds.neotwewy.world import NEOTwewyWorld
 
 
 @dataclass()
@@ -85,25 +27,39 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
     blue_noise: bool = False
     """Is the location only chainable as a blue boss symbol?"""
 
+    chainable_item: str = ""
+    """Special item required to be chainable"""
+
     @override
     def _instantiate(self, world: NEOTwewyWorld) -> Rule.Resolved:
         base_drop_rate = resolve_field(self.base_drop_rate, world, float)
         chainable = resolve_field(self.chainable, world, bool)
         blue_noise = resolve_field(self.blue_noise, world, bool)
+        chainable_item = resolve_field(self.chainable_item, world, str)
         return self.Resolved(
             base_drop_rate,
             world.options.min_drop_rate / 100,
             chainable,
             blue_noise,
+            chainable_item,
             player=world.player,
             caching_enabled=True,
         )
+
+    @override
+    def __str__(self) -> str:
+        base_drop_rate = f", base_drop_rate={self.base_drop_rate}"
+        chainable = f", chainable={self.chainable}"
+        blue_noise = f", blue_noise={self.base_drop_rate}"
+        chainable_item = f", chainable_item={self.chainable_item}"
+        return f"{self.__class__.__name__}({base_drop_rate}{chainable}{blue_noise}{chainable_item})"
 
     class Resolved(Rule.Resolved):
         base_drop_rate: float
         min_drop_rate: float
         chainable: bool = True
         blue_noise: bool = False
+        chainable_item: str = ""
 
         @override
         def _evaluate(self, state: CollectionState) -> bool:
@@ -126,7 +82,7 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
                 level_multiplier += 0.1
 
             furthest_level = 1
-            for region, level in EXPECTED_LEVEL_PER_REGION.items():
+            for region, level in EXPECTED_LEVEL_PER_DAY.items():
                 if not state.can_reach_region(region, self.player):
                     break
                 furthest_level = level
@@ -140,8 +96,12 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
                         # TODO: Techinally we need to calculate available thread slots here
                         drop_multiplier += ITEM_DATA[thread].drop_increase
 
+            chainable = self.chainable
+            if self.chainable_item != "":
+                chainable = chainable and inventory[self.chainable_item] > 0
+
             chain_length = 1
-            if self.chainable and (not self.blue_noise or (self.blue_noise and inventory["Bossy Noise"] > 0)):
+            if chainable and (not self.blue_noise or (self.blue_noise and inventory["Bossy Noise"] > 0)):
                 chain_length = 5
                 if (
                         inventory["Chain Extender"] > 0
@@ -169,7 +129,7 @@ class ReachedMinimumDropRate(Rule["NEOTwewyWorld"], game="NEO: The World Ends wi
 
         @override
         def region_dependencies(self) -> dict[str, set[int]]:
-            return {region_name: {id(self)} for region_name in EXPECTED_LEVEL_PER_REGION.keys()}
+            return {region_name: {id(self)} for region_name in EXPECTED_LEVEL_PER_DAY.keys()}
 
         @override
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:

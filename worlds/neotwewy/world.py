@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from rule_builder.cached_world import CachedRuleBuilderWorld
+from rule_builder.rules import Rule
 from . import item_data, items, locations, regions, rules, web_world
 from . import options as neo_twewy_options
 
@@ -28,6 +29,8 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
     item_name_groups = item_data.ITEM_GROUPS
 
     slot_data_UT: dict[str, Any] = {}
+    new_fp_costs: dict[int, int] = {}
+    entrance_rules: dict[str, Rule] = {}
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -51,11 +54,14 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
         return self.create_item(self.get_filler_item_name())
 
     def fill_slot_data(self) -> Mapping[str, Any]:
+        # visualize_regions(self.multiworld.get_region("W1D1", self.player), f"{self.multiworld.get_out_file_name_base(self.player)}.puml", show_entrance_rules=True, show_locations= False)
+
         # If you need access to the player's chosen options on the client side, there is a helper for that.
         options_dict = self.options.as_dict("prevent_out_of_logic", "min_drop_rate", "dlc_options",
                                             "soundsurf", "sns", "shops", "cutscene_skip_speed", "shop_hints",
-                                            "skill_hints")
-        options_dict["fp_costs"] = rules.NEW_FP_COSTS
+                                            "skill_hints", "scramble_points", "imprint_keywords", "noise_drops",
+                                            "player_characters")
+        options_dict["fp_costs"] = self.new_fp_costs
 
         if self.options.secret_report_hints:
             secret_report_hints: dict[int, tuple[int, int | None, int]] = {}
@@ -69,6 +75,17 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
                             secret_report_hints[item_data.ITEM_DATA[item].id] = (loc.player, loc.address, index)
 
             options_dict["secret_report_hints"] = secret_report_hints
+
+        # Progression pins to prevent loss
+        pin_classification = {}
+        for item, data in item_data.ITEM_DATA.items():
+            if data.item_type != item_data.NEOTwewyItemType.Badge:
+                continue
+            item_in_pool = next(
+                (pool_item for pool_item in self.multiworld.itempool if pool_item.name == item), False)
+            if item_in_pool and item_in_pool.classification.value % 2 == 1:
+                pin_classification[item] = item_in_pool.classification.value
+        options_dict["pin_classification"] = pin_classification
         return {"options": options_dict}
 
     def interpret_slot_data(self, slot_data: dict[str, Any]) -> None:
@@ -77,4 +94,4 @@ class NEOTwewyWorld(CachedRuleBuilderWorld):
                 self.slot_data_UT["fp_costs"] = {int(address): fp_cost for address, fp_cost in
                                                  slot_data["options"]["fp_costs"].items()}
                 print(self.slot_data_UT["fp_costs"])
-        rules.set_skill_rules(self)
+        rules.set_all_location_rules(self)
