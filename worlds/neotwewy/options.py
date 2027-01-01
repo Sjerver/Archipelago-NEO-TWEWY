@@ -112,6 +112,11 @@ class Soundsurf(Toggle):
 class SNS(Toggle):
     """
     Adds the unlocking of characters for the social network as locations and items.
+
+    The following logic depends on them:
+    - Follow-up quests require the SNS Node from the previous quest.
+    Example: "Don You Forget About Me" on W1D5 requires  "SNS Node: Kohei Toyohashi".
+    - The restaurant SPICY CURRY DON requires SNS Node: Yoko Norimoto
     """
 
     display_name = "Randomize Social Network Nodes"
@@ -184,6 +189,7 @@ class PlayerCharacters(Toggle):
     Logic assumes the following:
     - A day is in logic once you have as many characters as you usually would -1
     - A Scramble Slam day is in logic once you have as many characters as you usually would
+    - Bosses and what comes after them are in logic once you have at leat 2 characters
     """
     display_name = "Randomize Player Characters"
 
